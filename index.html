@@ -1315,6 +1315,27 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
 .st-gallery img{ width:100%; height:auto; display:block; }
 .st-epilogue h4{ margin:0; color:var(--color-accent); letter-spacing:1.5px; font-size:15px; }
 </style>
+
+<style>
+/* ===== オペレーター詳細（接頭辞 opd-・12/05） ===== */
+button.opd-card{ font:inherit; color:inherit; cursor:pointer; appearance:none; -webkit-appearance:none; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; transition:transform .08s ease, border-color .12s ease; }
+button.opd-card:hover{ border-color:var(--hud); transform:translateY(-2px); }
+button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px; }
+.opd-modal-box{ max-width:820px !important; padding:22px 22px 20px !important; }
+.opd-wrap{ display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr); gap:22px; align-items:start; }
+.opd-full{ display:block; width:100%; height:auto; max-height:72vh; object-fit:contain; margin:0 auto; }
+.opd-head{ display:flex; align-items:center; gap:12px; margin:4px 28px 4px 0; }
+.opd-logo{ width:40px; height:40px; object-fit:contain; flex:0 0 auto; }
+.opd-head .enemy-modal-title{ text-align:left; margin:0; line-height:1.3; }
+.opd-en{ font-size:12px; color:var(--color-text-muted); letter-spacing:.3px; margin-top:2px; }
+.opd-alias{ display:inline-block; margin:8px 0 12px; font-size:12px; font-weight:700; letter-spacing:.6px; color:var(--hud); border:1px solid var(--hud); border-radius:3px; padding:2px 8px; }
+.opd-body p{ margin:0 0 10px; font-size:14px; line-height:1.75; }
+@media (max-width:640px){
+  .opd-wrap{ grid-template-columns:1fr; gap:10px; }
+  .opd-full{ max-height:46vh; width:auto; }
+  .opd-head{ margin-right:0; }
+}
+</style>
 </head>
 <body>
 
@@ -3041,111 +3062,127 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
 
     <h3 class="op-faction-ttl">スペクター1 <small>JSOC</small></h3>
     <div class="op-grid">
-      <div class="op-card">
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/mason.webp" data-alias="Section" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/mason.webp" alt="デイビッド・メイソン" loading="lazy">
         <div class="op-name">デイビッド・メイソン</div>
         <div class="op-en">David Mason</div>
         <div class="op-role">リーダー</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>父と同じように軍に仕えることを決意したデイビッド・"セクション"・メイソンは、階級を駆け上がり、現在は、世界をハイリスクな脅威から守る精鋭のテロ対策部隊であるスペクターワンを率いている。彼の大胆な戦術と戦場での直感は、チームメイトの命を守るという深い責任感によって適度に抑制されている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/harper.webp" data-alias="Roughneck Veteran" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/harper.webp" alt="マイク・ハーパー" loading="lazy">
         <div class="op-name">マイク・ハーパー</div>
         <div class="op-en">Mike Harper</div>
         <div class="op-role">エリート工作員</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>「迅速に動き、連携を重視し、始めた任務は必ず完遂する」というハーパーのアプローチは、そのキャリアを通じてほとんど変わっていない。彼の戦闘記録はこのアプローチの有効性を証明しており、部隊内の誰よりも多くの作戦時間と任務成功数を誇っている。</p><p>あけすけで率直、揺るがぬ忠誠心の持ち主である彼は、その一貫性と戦術意識の高さによって、JSOC全体から尊敬されている。混乱に陥った時、味方の側にいて欲しいと望むタイプの兵士の1人である。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/samuels.webp" data-alias="Veteran Protector" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/samuels.webp" alt="エリック・サミュエルズ" loading="lazy">
         <div class="op-name">エリック・サミュエルズ</div>
         <div class="op-en">Eric Samuels</div>
         <div class="op-role">元シークレットサービス</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>エリック・サミュエルズはボスワース大統領の警護を行うシークレットサービスの一員で、2025年にメネンデスがドローン攻撃を仕掛けた際にロサンゼルスで大統領の護送任務に就いた。この時サミュエルズは経験豊富なネイビーシールズやJSOC工作員のデイビッド・メイソンおよびマイク・ハーパーと共闘した。古風で強靭なサミュエルズは、有事の際に同僚からリーダーシップと強さを期待される。</p><p>その脅威を事前に察知する能力は、銃撃戦における冷静な判断力と相まって、彼を卓越したプロテクターたらしめている。そうした資質により、彼はデルタフォースの工作員に転身し、最終的にスペクターワンに採用されることになった。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/tupuola.webp" data-alias="50/50" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/tupuola.webp" alt="レイラニ・トゥプオラ" loading="lazy">
         <div class="op-name">レイラニ・トゥプオラ</div>
         <div class="op-en">Leilani Tupuola</div>
         <div class="op-role">バイオニックボディ</div>
-      </div>
+        <div class="opd-detail" hidden><p>遺伝的疾患によって戦闘不能に陥る危機に直面したレイラニ・"50/50"・トゥプオラは、実験的なバイオニクスプログラムに参加し、サイバネティック義肢を装着したことによって、反射神経、精密さ、持久力の強化を得た。自分に残された時間は少ないと信じるこのどう猛な戦士は、1分1秒も無駄にしない。</p><p>チームメイトに正気を保たせ、地に足をつけさせるような、極めて重要な人間性を彼女はスペクターワンにもたらしている。タフで機知に富み、鎧に覆われた優しさを持つ50は、チームの魂だ。</p></div>
+      </button>
     </div>
 
     <h3 class="op-faction-ttl">スペクター2 <small>JSOC</small></h3>
     <div class="op-grid">
-      <div class="op-card">
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/barrick.webp" data-alias="Razor" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/barrick.webp" alt="スレイド・バリック" loading="lazy">
         <div class="op-name">スレイド・バリック</div>
         <div class="op-en">Slade Barrick</div>
         <div class="op-role">リーダー「レイザー」</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>スレイド・"レイザー"・バリックは、アメリカで訓練を受けた元民間警備請負業者で、現在はJSOC工作員である。自尊心が強いのと虚勢を張る癖がある非常に有能な兵士で、特殊作戦部隊スペクターツーを率いている。デイビッド・メイソンのスペクターワンチームを支援する任務に頻繁に割り当てられるものの、レイザーは自らの部隊も作戦を成功に導く能力が十分にあると主張する。</p><p>タフで機略に優れたレイザーは、戦場では脅威的存在であり、JSOC上層部の一部は彼の自由奔放なリーダーシップを懸念しているが、その成果を疑う者は誰もいない。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/vermaak.webp" data-alias="Recon Specialist" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/vermaak.webp" alt="アクセル・フェルマーク" loading="lazy">
         <div class="op-name">アクセル・フェルマーク</div>
         <div class="op-en">Axel Vermaak</div>
         <div class="op-role">偵察スペシャリスト</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>南アフリカ出身の屈強な偵察のスペシャリストであるアクセル・フェルマークは、長年にわたる危険な偵察活動によって、JSOC部隊に理想的な補強人材となった。落ち着きがあり、破壊的なまでに効率的な彼は、情報収集と同様に銃撃戦にも長けている。</p><p>当初は現場でのテロリストの脅威を追跡する能力を買われて採用されたが、その戦術的直感とプレッシャー下での冷静さにより、ギルドとの戦いにおいて貴重な戦力となっている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/anderson.webp" data-alias="Veteran Commander" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/anderson.webp" alt="ノラ・アンダーソン" loading="lazy">
         <div class="op-name">ノラ・アンダーソン</div>
         <div class="op-en">Nora Anderson</div>
         <div class="op-role">ベテランパイロット・大尉</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>ノラ・アンダーソン大尉は勲章を授与された空軍のベテランであり、その功績は特殊部隊の間で伝説となっている。不可能に思われる攻撃任務での操縦能力と、精密な地上作戦の指揮能力という、類まれな組み合わせのスキルセットを有している。</p><p>長年にわたる機密任務での戦闘を通じて、仲間達の信頼を得て、銃弾が飛び交っていても冷静さを失わない人物として評判を集めた。任務を第一と捉えるその姿勢が、いかなる戦場においてもその強さを何倍にも増大させている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/weilin.webp" data-alias="Battlefield Medic" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/weilin.webp" alt="ウェイ・リン" loading="lazy">
         <div class="op-name">ウェイ・リン</div>
         <div class="op-en">Wei Lin</div>
         <div class="op-role">経験豊富な軍医</div>
-      </div>
+        <div class="opd-detail" hidden><p>ウェイ・リンは兄の後を追い、医学部卒業後に陸軍へ入隊した。危険な平和維持活動や災害救援活動で目覚ましい働きをし、戦場で数え切れない命を救い、やがてJSOCとの協力関係に繋がる名声を築き上げた。</p><p>強靭な精神、綿密な研究への献身、そして義務感の高さで知られるリンは、戦場における謎めいた存在であり、命を奪うのと同じぐらい容易に命を救うことができる経験豊富な戦士である。</p></div>
+      </button>
     </div>
 
     <h3 class="op-faction-ttl">その他 <small>JSOC</small></h3>
     <div class="op-grid">
-      <div class="op-card">
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/karma.webp" data-alias="Karma" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/karma.webp" alt="クロエ・カルマ・リンチ" loading="lazy">
         <div class="op-name">クロエ・カルマ・リンチ</div>
         <div class="op-en">Chloe "Karma" Lynch</div>
         <div class="op-role">ハッカー・オペレーティブ</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>クロエ・"カルマ"・リンチは2025年のメネンデス攻撃直後に暗号解読者からミッション・コマンドへと転身し、その技術的スキルセットと、プレッシャー下での冷静な判断力によって、復旧活動において非常に貴重な存在となった。彼女が生来持つ戦術的直感は、現代的なネットワーク接続された戦場に対する深い理解とも調和し、雑音を切り抜けられるその能力によって、チームは生き延び、任務を遂行することができている。</p><p>幅広い経験を持つカルマは、いつ指揮を執るべきか、いつ委任すべきか、そしていつ端末に手を戻すべきかを心得ており、JSOCの現場作戦を監督するのに理想的な選択となっている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/donovan.webp" data-alias="Javelin" data-logo="assets/operators/logo-jsoc.webp" data-group="JSOC">
         <img src="assets/operators/donovan.webp" alt="コール・ドノヴァン" loading="lazy">
         <div class="op-name">コール・ドノヴァン</div>
         <div class="op-en">Cole Donovan</div>
         <div class="op-role">偵察工作員「ジャベリン」</div>
-      </div>
+        <div class="opd-detail" hidden><p>ドノヴァンは、激戦地域への高リスクな単独潜入を専門とする熟練の HALO ダイバーである。潜入、偵察、近接戦闘の訓練を受け、最小限の支援で、ミスの許されない任務を遂行してきた。長期にわたる秘密作戦任務により、彼は率直で自立心が強く、任務のためなら規則を曲げることもいとわない人物となった。それでもドノヴァンは、他の者がためらう状況でも決して躊躇せず飛び込む。その姿勢から、彼はJSOCにとって最も価値あるオペレーターの一人とされている。</p></div>
+      </button>
     </div>
 
     <h3 class="op-faction-ttl">ギルド</h3>
     <div class="op-grid">
-      <div class="op-card">
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/kagan.webp" data-alias="CEO of The Guild" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
         <img src="assets/operators/kagan.webp" alt="エマ・ケーガン" loading="lazy">
         <div class="op-name">エマ・ケーガン</div>
         <div class="op-en">Emma Kagan</div>
         <div class="op-role">前CEO</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>多国籍民間警備会社ギルドのCEOであるエマ・ケーガンは、世界市場における覇権を執拗に追い求めている。当初は地味なアナリストだったケーガンは、ビジネス感覚と社内政治を操る才能を認められ、瞬く間に社内の最高幹部へと上り詰めた。恐るべき味方としての評判を確立した彼女だったが、足手まといになる者達の排除も素早かった。ケーガンが権力の座に就くことを後押しした古株の重役達は、自らが賞賛した彼女の野心そのものによって、追放されることになった</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/falkner.webp" data-alias="Bioengineering Mastermind" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
         <img src="assets/operators/falkner.webp" alt="ギデオン・フォークナー" loading="lazy">
         <div class="op-name">ギデオン・フォークナー</div>
         <div class="op-en">Gideon Falkner</div>
         <div class="op-role">バイオ部門責任者</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>技術的な先見の明を持つギデオン・フォークナーは、エマ・ケーガンによってギルドの生物工学チームのトップに抜擢され、この任務により、企業内の秘密工作という闇の世界に触れることになった。</p><p>学識豊富な科学者として公に知られるフォークナーは、フィールドエージェントとしても優秀であることを自ら証明している。だが実験研究で様々な神経毒に長期間さらされたことにより、偏執症を煩い、不安定な性格の持ち主となっている。それでも、ギルド内ではケーガンのお気に入りのツールの1つであり続けている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/rook.webp" data-alias="Next-Gen Warfighter" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
         <img src="assets/operators/rook.webp" alt="レオン・ルーク" loading="lazy">
         <div class="op-name">レオン・ルーク</div>
         <div class="op-en">Leon Rook</div>
         <div class="op-role">シーズン4「キングキラー」の脅威</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>レオン・ルークがギルドのC-Linkプログラムに選抜された理由は、極限下でも揺るがない信頼性に富む。多くの死傷者が出る戦闘を渡り歩いてきた傭兵として、彼は試験において、ストレスや恐怖、心理的圧力に対する卓越した耐性を証明した。C-Linkの統合により、その特性はさらに強化され、肉体的優位性を持つ兵士は、精神面まで最適化された戦闘兵器へと進化した。ドーンの直接管理下で投入されたルークは、ギルドが量産を目指す次世代ウォーファイターの指標となっている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/grimm.webp" data-alias="Drone Systems Specialist" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
         <img src="assets/operators/grimm.webp" alt="アニカ・グリム" loading="lazy">
         <div class="op-name">アニカ・グリム</div>
         <div class="op-en">Anika Grimm</div>
-      </div>
-      <div class="op-card">
-        <img src="assets/operators/jurado.webp" alt="シロ・フラード" loading="lazy">
-        <div class="op-name">シロ・フラード</div>
+        <div class="opd-detail" hidden><p>AIの時代に生まれた天才技術者アニカ・グリムは、息をするくらい自然に、自律型ドローンの製造と操縦を始めた。現在はギルドに雇われ、膨大なドローン部隊の製造と配備を監督している。エマ・ケーガンの最も信頼を置くことができる部下の1人であり、戦場での偵察と評価を専門とする非常に有能なフィールドエージェントとしても認められている。</p><p>友人を作るタイプではないものの、機転の利く頭脳、鋭い観察力、そして任務を完遂するための冷酷なまでの献身ぶりを、グリムの同僚達は高く評価している。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/jurado.webp" data-alias="Savage Tactician" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
+        <img src="assets/operators/jurado.webp" alt="チロ・フラド" loading="lazy">
+        <div class="op-name">チロ・フラド</div>
         <div class="op-en">Ciro Jurado</div>
-      </div>
-      <div class="op-card">
+        <div class="opd-detail" hidden><p>チロ・フラドは、人目を引く威勢の良さで行動する。好戦的な危険人物と見なされることもあるが、その内側には、過酷な訓練によって磨かれた一流のスキルを持つ狡猾な戦術家としての顔がある。派手に暴れる時は、残忍な野獣じみた暴力を繰り出して敵の士気を打ち砕き、形勢を一変させる。</p><p>彼のやり方は友人を増やせるものでは決してないが、戦場では申し分のない活躍をするため、雇い主にとってはかけがえのない存在となっている。</p></div>
+      </button>
+      <button type="button" class="op-card opd-card" data-full="assets/operators/full/zaveri.webp" data-alias="Ghost Sniper" data-logo="assets/operators/logo-guild.webp" data-group="ギルド">
         <img src="assets/operators/zaveri.webp" alt="プリヤ・ザヴェリ" loading="lazy">
         <div class="op-name">プリヤ・ザヴェリ</div>
         <div class="op-en">Priya Zaveri</div>
-      </div>
+        <div class="opd-detail" hidden><p>致命的な正確さ、壊れることのない冷静さ、そして安定感がプリヤ・ザヴェリを特徴づけている。肩に担ぐライフルを熟知する彼女は、ギルドで最も評価の高い射撃手であり、最も高い報酬を得ている。現場では高台から残酷なほど正確なキルショットで標的を狙撃することが多い彼女だが、接近戦や重火器にも精通している。</p><p>常にトップクラスの実績を挙げる彼女を感心させるのは難しく、また状況によっては辛辣な反論や高速弾で軽蔑を示すことも恐れない。</p></div>
+      </button>
     </div>
   </section>
 
@@ -3944,6 +3981,55 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
   });
   window.addEventListener('hashchange', function () { openTarget(decodeURIComponent(location.hash.slice(1))); });
   openTarget(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+<div class="enemy-modal" id="opModal" hidden>
+  <div class="enemy-modal-backdrop" data-close></div>
+  <div class="enemy-modal-box opd-modal-box" role="dialog" aria-modal="true" aria-labelledby="opModalTitle">
+    <button type="button" class="enemy-modal-close" data-close aria-label="閉じる">×</button>
+    <div class="opd-wrap">
+      <img class="opd-full" id="opModalImg" src="" alt="">
+      <div>
+        <div class="opd-head"><img class="opd-logo" id="opModalLogo" src="" alt=""><div><h3 class="enemy-modal-title" id="opModalTitle"></h3><div class="opd-en" id="opModalEn"></div></div></div>
+        <div class="opd-alias" id="opModalAlias"></div>
+        <div class="opd-body" id="opModalBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* オペレーターカード：クリックで全身画像＋詳細（12/05） */
+(function () {
+  var modal = document.getElementById('opModal');
+  if (!modal) return;
+  var img = document.getElementById('opModalImg'), logo = document.getElementById('opModalLogo');
+  var t = document.getElementById('opModalTitle'), en = document.getElementById('opModalEn');
+  var al = document.getElementById('opModalAlias'), body = document.getElementById('opModalBody');
+  var lastFocus = null;
+  function openModal(card) {
+    var name = card.querySelector('.op-name').textContent;
+    t.textContent = name;
+    en.textContent = card.querySelector('.op-en').textContent;
+    al.textContent = card.dataset.alias || '';
+    img.src = card.dataset.full; img.alt = name + 'の全身画像';
+    logo.src = card.dataset.logo; logo.alt = card.dataset.group || '';
+    body.innerHTML = card.querySelector('.opd-detail').innerHTML;
+    lastFocus = card;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.enemy-modal-box').scrollTop = 0;
+    modal.querySelector('.enemy-modal-close').focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  var cards = document.querySelectorAll('.opd-card');
+  for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function () { openModal(this); });
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
 })();
 </script>
 </body>
