@@ -803,6 +803,7 @@
   .wframe .wph{font-size:40px;opacity:.5;}
   .wframe .wname{margin-top:6px;padding-top:6px;border-top:1px solid rgba(150,140,180,.4);text-align:center;color:var(--color-text);font-weight:700;font-size:clamp(14px,2.3vw,19px);line-height:1.2;}
   .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.wnote{margin:6px 0 0;font-size:11.5px;color:var(--color-text-muted);}
   .wchip{background:#2a2240;border:1px solid #4a4068;color:#f0eef8;font-size:12px;line-height:1.4;border-radius:10px;padding:3px 9px;}
   /* ピストルは小さめの武器なので画像を80%・中央に */
   .pistol-grid .wframe .wimg-wrap img{max-width:80%;max-height:80%;}
@@ -1138,7 +1139,7 @@ body{
 .topnav .tn-brand{ flex-shrink:0; font-family:var(--font-display); font-weight:900; font-size:13px; letter-spacing:1px; color:var(--hud); padding-right:10px; border-right:1px solid rgba(255,255,255,.25); margin-right:4px; white-space:nowrap; }
 .topnav a{ flex-shrink:0; font-family:var(--font-heading-jp); font-size:12.5px; font-weight:700; color:var(--color-text-muted); text-decoration:none; white-space:nowrap; padding:6px 9px; border-radius:6px; border:1px solid transparent; transition:all .15s ease; }
 .topnav a:hover{ color:var(--color-accent-teal-light); background:rgba(255,255,255,.08); }
-.topnav a.active{ color:#111417; background:var(--hud); border-color:var(--hud); }
+.topnav a.active{ color:#ffffff !important; background:rgba(255,255,255,.12) !important; border-color:transparent; border-radius:0 6px 6px 0; box-shadow:inset 3px 0 0 var(--color-accent); }
 .topnav .tn-group{ flex-shrink:0; align-self:center; font-family:var(--font-display); font-weight:900; font-size:10px; letter-spacing:1.5px; color:var(--color-accent); text-transform:uppercase; white-space:nowrap; padding:2px 6px 2px 10px; margin-left:4px; border-left:1px solid rgba(255,255,255,.30); }
 .tn-toggle{ display:none; }
 @media (max-width:600px){
@@ -1267,10 +1268,83 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
   section, header.page-header{ scroll-margin-top:16px; }
   #burn-run{ scroll-margin-top:16px; }
 }
+
+/* ===== エンドゲームの物語をたどる（#story-timeline） ===== */
+#story-timeline [id^="story-s"]{ scroll-margin-top:70px; }
+.st-keywords{ border:1px solid rgba(32,198,223,.35); background:rgba(13,10,24,.6); margin:14px 0 26px; }
+.st-keyword{ padding:14px 16px; }
+.st-keyword + .st-keyword{ border-top:1px solid rgba(32,198,223,.2); }
+.st-keyword h4{ margin:0 0 6px; font-size:15px; line-height:1.5; }
+.st-keyword p{ margin:0 0 4px; font-size:13.5px; }
+.st-keyword p:last-child{ margin-bottom:0; }
+.st-kw{ color:var(--hud); font-weight:700; letter-spacing:.5px; margin-right:8px; }
+.st-alias{ color:var(--color-text-muted); font-size:12px; font-weight:400; }
+.st-example{ color:var(--color-text-muted); font-size:12.5px !important; }
+.st-heading{ margin:6px 0 10px; }
+.st-nav{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.st-nav a{ border:1px solid rgba(32,198,223,.5); padding:5px 12px; font-size:13px; color:var(--color-text); text-decoration:none; }
+.st-nav a:hover{ border-color:var(--color-accent); color:var(--color-accent); }
+.st-note{ font-size:12.5px; color:var(--color-text-muted); margin:0 0 14px; }
+.st-list{ display:flex; flex-direction:column; gap:16px; }
+.st-card{ border:1px solid var(--color-border); border-left:4px solid var(--color-accent); background:var(--color-bg-soft); padding:11px 18px; }
+.st-eyebrow{ margin:0; color:var(--color-accent); font-weight:700; letter-spacing:2px; font-size:18px; line-height:1.25; }
+.st-card > h3{ margin:2px 0 3px; font-size:18px; line-height:1.3; }
+.st-related{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 8px; font-size:12.5px; color:var(--color-text-muted); }
+.st-op{ border:1px solid rgba(32,198,223,.5); color:var(--hud); padding:3px 10px; }
+.st-details > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:1px 0 2px; }
+.st-details > summary::-webkit-details-marker{ display:none; }
+.st-details > summary .st-overview{ flex:1; font-size:14px; line-height:1.5; color:var(--color-text); }
+.st-details > summary .wcat-chevron{ color:var(--color-text-muted); transition:transform .2s ease; }
+.st-details[open] > summary .wcat-chevron{ transform:rotate(180deg); }
+.st-details[open] > summary{ border-bottom:1px solid var(--color-border); padding-bottom:8px; margin-bottom:8px; }
+.st-spoiler{ flex-shrink:0; font-size:12px; font-weight:700; background:var(--color-accent); color:#1a0d02; padding:4px 10px; }
+.st-body{ padding:4px 0 6px; }
+.st-cols{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width:820px){ .st-cols{ grid-template-columns:1fr; } }
+.st-copy h4{ margin:14px 0 2px; font-size:15px; line-height:1.35; color:var(--color-accent-teal-light); }
+.st-copy h4:first-child{ margin-top:4px; }
+.st-copy p{ margin:0 0 7px; font-size:14px; line-height:1.6; }
+.st-copy .term{ color:var(--color-accent-teal-light); font-weight:700; }
+.st-copy a{ color:var(--color-accent-teal-light); }
+.st-video{ position:relative; aspect-ratio:16/9; background:#0d0a18; }
+.st-video iframe{ width:100%; height:100%; border:0; display:block; }
+.st-epilogue{ margin-top:12px; border-top:1px dashed var(--color-border); padding-top:8px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width:820px){ .st-epilogue{ grid-template-columns:1fr; } }
+.st-gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
+.st-gallery figure{ margin:0; }
+.st-gallery img{ width:100%; height:auto; display:block; }
+.st-epilogue h4{ margin:0; color:var(--color-accent); letter-spacing:1.5px; font-size:15px; }
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="セクションナビ"><button type="button" class="tn-toggle" aria-expanded="false" aria-controls="tnInner" aria-label="メニュー"><span aria-hidden="true">☰</span> <span class="tn-toggle-label">メニュー</span></button><div class="tn-inner" id="tnInner"><span class="tn-brand"><span class="tt1">CALL of DUTY</span><span class="tt2">BLACK OPS7</span><span class="tt3">日本語攻略メモ</span></span><a href="#top" data-sec="top">ホーム</a><a href="#glossary" data-sec="glossary">用語</a><a href="#burn-run" data-sec="burn-run" style="color:var(--color-accent);font-weight:700;">バーンラン</a><a href="#ability-boosts" data-sec="ability-boosts" style="color:var(--color-accent);font-weight:700;">ブースト一覧</a><a href="#comms-coords" data-sec="comms-coords" style="color:var(--hud);font-weight:700;">チャット＆座標</a><span class="tn-group">攻略</span><a href="#missions" data-sec="missions">ミッション</a><a href="#avalon-map" data-sec="avalon-map">マップ</a><a href="#glitches" data-sec="glitches">グリッチ</a><a href="#game-rules" data-sec="game-rules">ルール</a><span class="tn-group">武器・スキル</span><a href="#exotic-acquire" data-sec="exotic-acquire">入手方法</a><a href="#exotic-effects" data-sec="exotic-effects">エキゾ効果</a><a href="#weapon-traits" data-sec="weapon-traits">武器早見</a><a href="#utility-bonus" data-sec="utility-bonus">汎用ボーナス</a><a href="#affinity-bonus" data-sec="affinity-bonus">属性一致</a><a href="#named-exotics" data-sec="named-exotics">名前付き</a><span class="tn-group">データ</span><a href="#operators" data-sec="operators">オペレーター</a><a href="#enemies" data-sec="enemies">敵ボス</a><a href="#story-timeline" data-sec="story-timeline">年表</a><a href="#todo" data-sec="todo">検証タスク</a></div></nav>
+
+<style>
+/* ===== 装備（リーサル・タクティカル） ===== */
+.eq-card img{ object-fit:contain; background:#0b0b0b; padding:6px; box-sizing:border-box; }
+.eq-modal-box{ max-width:760px !important; padding:22px 20px 20px !important; }
+.eq-modal-video{ display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; margin:0 0 14px; }
+.eq-modal-head{ display:block; margin:0; text-align:center; }
+.eq-modal-head .enemy-modal-title{ text-align:center; margin:0; line-height:1.3; }
+.eq-modal-desc{ margin:0; font-size:14px; line-height:1.7; text-align:center; }
+/* ===== キルストリーク（接頭辞 ks-） ===== */
+.ks-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+.ks-card{ display:block; width:100%; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer; appearance:none; -webkit-appearance:none; background:#0b0b0b; border:1px solid var(--color-border); border-radius:8px; overflow:hidden; transition:transform .08s ease, border-color .12s ease; }
+.ks-card:hover{ border-color:var(--hud); transform:translateY(-1px); }
+.ks-card img{ display:block; width:100%; height:auto; aspect-ratio:870/490; object-fit:contain; }
+.ks-modal-box .eq-modal-video{ margin:0; }
+/* ===== ミッション概要：アクティビティ等のカード（接頭辞 gd-） ===== */
+.gd-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+.gd-card{ position:relative; display:block; width:100%; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer; appearance:none; -webkit-appearance:none; background:#0b0b0b; border:1px solid var(--color-border); border-radius:8px; overflow:hidden; transition:transform .08s ease, border-color .12s ease; }
+.gd-card:hover{ border-color:var(--hud); transform:translateY(-1px); }
+.gd-card img{ display:block; width:100%; height:auto; aspect-ratio:868/531; object-fit:contain; }
+.gd-card .gd-seal{ position:absolute; right:0; bottom:0; width:46%; aspect-ratio:auto; }
+.gd-modal-video{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; margin:0 0 14px; }
+.gd-modal-video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.gd-modal-detail{ margin-top:12px; }
+/* ミッション概要：文章の行間を詰める（12/05） */
+#missions p, #missions li, #missions td, #missions th, #missions .note{ line-height:1.5 !important; }
+</style>
+<nav class="topnav" aria-label="セクションナビ"><button type="button" class="tn-toggle" aria-expanded="false" aria-controls="tnInner" aria-label="メニュー"><span aria-hidden="true">☰</span> <span class="tn-toggle-label">メニュー</span></button><div class="tn-inner" id="tnInner"><span class="tn-brand"><span class="tt1">CALL of DUTY</span><span class="tt2">BLACK OPS7</span><span class="tt3">日本語攻略メモ</span></span><a href="#top" data-sec="top">ホーム</a><a href="#glossary" data-sec="glossary">用語</a><a href="#burn-run" data-sec="burn-run" style="color:var(--color-accent);font-weight:700;">バーンラン</a><a href="#ability-boosts" data-sec="ability-boosts" style="color:var(--color-accent);font-weight:700;">ブースト一覧</a><a href="#comms-coords" data-sec="comms-coords" style="color:var(--hud);font-weight:700;">チャット＆座標</a><span class="tn-group">攻略</span><a href="#missions" data-sec="missions">ミッション</a><a href="#avalon-map" data-sec="avalon-map">マップ</a><a href="#glitch-fracture" data-sec="glitch-fracture">グリッチ</a><a href="#game-rules" data-sec="game-rules">ルール</a><span class="tn-group">武器・スキル</span><a href="#exotic-acquire" data-sec="exotic-acquire">入手方法</a><a href="#exotic-effects" data-sec="exotic-effects">エキゾ効果</a><a href="#weapon-traits" data-sec="weapon-traits">武器早見</a><a href="#utility-bonus" data-sec="utility-bonus">汎用ボーナス</a><a href="#affinity-bonus" data-sec="affinity-bonus">属性一致</a><a href="#named-exotics" data-sec="named-exotics">名前付き</a><a href="#equipment" data-sec="equipment">装備</a><a href="#killstreak" data-sec="killstreak">キルストリーク</a><span class="tn-group">データ</span><a href="#operators" data-sec="operators">オペレーター</a><a href="#enemies" data-sec="enemies">敵ボス</a><a href="#story-timeline" data-sec="story-timeline">物語をたどる</a><a href="#todo" data-sec="todo">検証タスク</a></div></nav>
 <div class="scanbeam" aria-hidden="true"></div>
 
 
@@ -1338,7 +1412,7 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
         <a class="toc-chip" href="#glossary">用語集</a>
         <a class="toc-chip" href="#missions">ミッション概要</a>
         <a class="toc-chip" href="#avalon-map">アヴァロン マップ</a>
-        <a class="toc-chip" href="#glitches">グリッチ一覧</a>
+        <a class="toc-chip" href="#glitch-fracture">グリッチ攻略</a>
         <a class="toc-chip" href="#game-rules">ゲームルール・仕様メモ</a>
         <a class="toc-chip" href="#gs-reward">ギルドストライク報酬の立ち回り</a>
       </div>
@@ -1352,6 +1426,8 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
         <a class="toc-chip" href="#utility-bonus">ユーティリティボーナス（汎用）</a>
         <a class="toc-chip" href="#affinity-bonus">属性一致ユーティリティボーナス（推定訳）</a>
         <a class="toc-chip" href="#named-exotics">名前付きエキゾチック武器</a>
+        <a class="toc-chip" href="#equipment">装備</a>
+        <a class="toc-chip" href="#killstreak">キルストリーク</a>
       </div>
     </div>
     <div class="toc-group">
@@ -1359,7 +1435,7 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
       <div class="toc-grid">
         <a class="toc-chip" href="#operators">オペレーター一覧</a>
         <a class="toc-chip" href="#enemies">敵・ボス図鑑</a>
-        <a class="toc-chip" href="#story-timeline">ストーリー年表（シーズンの流れ）</a>
+        <a class="toc-chip" href="#story-timeline">エンドゲームの物語をたどる</a>
         <a class="toc-chip" href="#todo">今後の検証タスク</a>
       </div>
     </div>
@@ -1580,6 +1656,212 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
 
     <div class="note"><strong>「レベル」＝「戦闘評価（CR）」です。</strong> このモードのレベルは戦闘評価として表示されます。レベル0の状態で「推奨戦闘評価60」の地域に行くとほぼ歯が立たないので、まずは戦闘評価（レベル）を上げてから高難度エリアへ向かいましょう。</div>
 
+    <!-- ===== ミッション概要：アクティビティ／任務／ボス／ワールド／グリッチ（接頭辞 gd-） ===== -->
+    <details class="wcat gd-block" id="avalon-activity" style="margin-top:28px;">
+      <summary><span class="wcat-ttl"><span style="color:#29fe78;">ACTIVITY</span> ‐アクティビティ‐</span><span class="wcat-chevron">▾</span></summary>
+      <div style="padding:14px;">
+    <p class="lead" style="margin-top:0;">通常のアヴァロンマップ内で行えるアクティビティ。<br>一部を除き推奨戦闘評価はゾーンによって変わります</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="gd-grid">
+      <button type="button" class="gd-card" data-yt="9xtCO289IJE" data-name="予期せぬ輸送">
+        <img src="assets/img/activity/unexpected-shipment.webp" alt="予期せぬ輸送" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="krhp3kl-1Eg" data-name="毒のフィールド">
+        <img src="assets/img/activity/poison-field.webp" alt="毒のフィールド" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="PHy1mstMMYE" data-name="毒素追跡">
+        <img src="assets/img/activity/toxin-tracking.webp" alt="毒素追跡" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="TMPtjJDoRZk" data-name="司令部">
+        <img src="assets/img/activity/headquarters.webp" alt="司令部" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="qXQchWN3rC4" data-name="メインターゲット">
+        <img src="assets/img/activity/prime-target.webp" alt="メインターゲット" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="Q2UPmasvCus" data-name="監視コントロール">
+        <img src="assets/img/activity/surveillance-control.webp" alt="監視コントロール" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="w7bB3pAHMO0" data-name="ギルド検問所">
+        <img src="assets/img/activity/guild-checkpoint.webp" alt="ギルド検問所" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="8USxQ1g2R_I" data-name="クアッドコアサイト">
+        <img src="assets/img/activity/quad-core-site.webp" alt="クアッドコアサイト" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="eCWd72qpmtY" data-name="グリッド破壊作戦">
+        <img src="assets/img/activity/grid-sabotage.webp" alt="グリッド破壊作戦" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="Zd4I_G5SkBw" data-name="金庫破り">
+        <img src="assets/img/activity/vault-breach.webp" alt="金庫破り" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="-MyG826AWQo" data-name="ロードサイドサルベージ">
+        <img src="assets/img/activity/roadside-salvage.webp" alt="ロードサイドサルベージ" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="bzmyOOwoAEg" data-name="VTOLハント">
+        <img src="assets/img/activity/vtol-hunt.webp" alt="VTOLハント" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="CNOUxCFEcvs" data-name="護送車">
+        <img src="assets/img/activity/convoy.webp" alt="護送車" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="yEMF7nqGz6E" data-name="乗っ取られた車列">
+        <img src="assets/img/activity/hijacked-convoy.webp" alt="乗っ取られた車列" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="iF1ql-FQIds" data-name="メガアボミネーション">
+        <img src="assets/img/activity/mega-abomination.webp" alt="メガアボミネーション" width="868" height="531" loading="lazy">
+      </button>
+    </div>
+      </div>
+    </details>
+    <details class="wcat gd-block" id="avalon-mission" style="margin-top:14px;">
+      <summary><span class="wcat-ttl"><span style="color:#61d3ef;">MISSION</span> ‐任務‐</span><span class="wcat-chevron">▾</span></summary>
+      <div style="padding:14px;">
+    <p class="lead" style="margin-top:0;">通常のアヴァロンマップ内で行える任務。<br>推奨戦闘評価はゾーンによって変わります</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="gd-grid">
+      <button type="button" class="gd-card" data-yt="Fi_no3FrjoA" data-name="証拠収集">
+        <img src="assets/img/mission/evidence-collection.webp" alt="証拠収集" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="AgLR2DhbZaQ" data-name="HVTキル">
+        <img src="assets/img/mission/hvt-kill.webp" alt="HVTキル" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="sAIQTjWkcyQ" data-name="貨物奪取">
+        <img src="assets/img/mission/cargo-seizure.webp" alt="貨物奪取" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="eI7JmCsIEGc" data-name="謎の貨物">
+        <img src="assets/img/mission/mystery-cargo.webp" alt="謎の貨物" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="zIfstj-kzkg" data-name="D.A.W.G護衛">
+        <img src="assets/img/mission/dawg-escort.webp" alt="D.A.W.G護衛" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="eqCOhlUmCyc" data-name="バーンラン">
+        <img src="assets/img/mission/burn-run.webp" alt="バーンラン" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="VXIVE3XVt0I" data-name="補給妨害">
+        <img src="assets/img/mission/supply-disruption.webp" alt="補給妨害" width="868" height="531" loading="lazy">
+      </button>
+    </div>
+      </div>
+    </details>
+    <details class="wcat gd-block" id="guild-strikes" style="margin-top:14px;">
+      <summary><span class="wcat-ttl"><span style="color:#ff4d4d;">Guild Strikes</span> ‐ボスイベント‐</span><span class="wcat-chevron">▾</span></summary>
+      <div style="padding:14px;">
+    <p class="lead" style="margin-top:0;">通常のアヴァロンマップ内で行えるイベント（ボス戦）</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="gd-grid">
+      <button type="button" class="gd-card" data-yt="Ek6Vc9OMVIg" data-name="シャドウオーバーロード">
+        <img src="assets/img/boss/shadow-overlord.webp" alt="シャドウオーバーロード" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="WWQHCBkrCeQ" data-name="スウラク・バーウー">
+        <img src="assets/img/boss/suurak-bar-woo.webp" alt="スウラク・バーウー" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="t015nOs6PRw" data-name="O.S.C.A.R.">
+        <img src="assets/img/boss/oscar.webp" alt="O.S.C.A.R." width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="-COUNzfRhzc" data-name="毒の出処">
+        <img src="assets/img/boss/poison-source.webp" alt="毒の出処" width="868" height="531" loading="lazy">
+      </button>
+    </div>
+      </div>
+    </details>
+    <details class="wcat gd-block" id="world-events" style="margin-top:14px;">
+      <summary><span class="wcat-ttl"><span style="color:#9a6cff;">World Events</span> ‐ワールドイベント‐</span><span class="wcat-chevron">▾</span></summary>
+      <div style="padding:14px;">
+    <p class="lead" style="margin-top:0;">通常のアヴァロンマップ内で行えるイベント（ボス戦）。<br>出現時にマッチしている全員に通知がきます</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="gd-grid">
+      <button type="button" class="gd-card" data-yt="7xRMk0a8YrY" data-name="アヴァロンの巨像">
+        <img src="assets/img/world-event/colossus.webp" alt="アヴァロンの巨像" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="nQNkv3DCy6c" data-name="トキシックタイラント">
+        <img src="assets/img/world-event/toxic-tyrant.webp" alt="トキシックタイラント" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="i3bpttSjLHc" data-name="レイスウイング">
+        <img src="assets/img/world-event/wraith-wing.webp" alt="レイスウイング" width="868" height="531" loading="lazy">
+      </button>
+      <button type="button" class="gd-card" data-yt="9DurtuOLU8E" data-name="グレイローム">
+        <img src="assets/img/world-event/greylorm.webp" alt="グレイローム" width="868" height="531" loading="lazy">
+        <img class="gd-seal" src="assets/img/world-event/summoning-seal.webp" alt="召喚の封印" loading="lazy">
+      </button>
+    </div>
+      </div>
+    </details>
+    <details class="wcat gd-block" id="glitch-fracture" style="margin-top:14px;">
+      <summary><span class="wcat-ttl"><span style="color:#ff6a2b;">GLITCH FRACTURE</span> ‐グリッチ攻略‐</span><span class="wcat-chevron">▾</span></summary>
+      <div style="padding:14px;">
+    <p class="lead" style="margin-top:0;">通常のアヴァロンマップ外で行われる特殊アクティビティ。<br>対応オペレーション（作戦）をクリア後、同じ試合でギルドストライクボスを倒すと出現。発生場所は固定。</p>
+    <div class="note"><strong>報酬について：</strong>グリッチをクリアすると「ナイトメアスキル」（最強クラスのパッシブ強化。1つだけ装備可・2回強化可・フル強化でCR+3）が得られます。推奨CRは45以上、エキゾチック武器の持ち込み推奨。</div>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="gd-grid">
+      <button type="button" class="gd-card" data-yt="wI671tfKY20" data-name="ルートクラッシャー">
+        <img src="assets/img/glitch/root-crasher.webp" alt="ルートクラッシャー" width="868" height="531" loading="lazy">
+        <div class="gd-detail" hidden><ul>
+            <li><strong>実装：</strong>シーズン2</li>
+            <li><strong>出現条件：</strong>ギルドストライクの「ストライクボス」を倒すと発生することがある</li>
+            <li><strong>発生場所：</strong>解体工場（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
+            <li><strong>内容：</strong>地図外の隔離された体験。破損・汚染されたC-Linkデータの中に引きずり込まれ、複数ウェーブの敵を凌いで「グリッチボス」を撃破する</li>
+            <li><strong>備考：</strong>グリッチというシステム自体がシーズン2で初めて追加された、最初のグリッチ。英語名は Root Crasher</li>
+          </ul></div>
+      </button>
+      <button type="button" class="gd-card" data-yt="vMoWnsDsDXE" data-name="リンクフォージャー（Link Forger）">
+        <img src="assets/img/glitch/link-forger.webp" alt="リンクフォージャー" width="868" height="531" loading="lazy">
+        <div class="gd-detail" hidden><ul>
+            <li><strong>実装：</strong>シーズン3・ポイズンピル作戦（Act1）</li>
+            <li><strong>出現条件：</strong>ポイズンピル作戦をクリア＋同じ試合でギルドストライクボスを撃破すると、Tacマップに出現</li>
+            <li><strong>発生場所：</strong>旧武器庫（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
+            <li><strong>内容：</strong>フラクチャーシャードを集め、メカ型ボス「Skybreaker」を撃破する</li>
+            <li><strong>報酬：</strong>ナイトメアスキル</li>
+          </ul></div>
+      </button>
+      <button type="button" class="gd-card" data-yt="GKDb5HEd5Qo" data-name="ウイルスインジェクション（Virus Injection）">
+        <img src="assets/img/glitch/virus-injection.webp" alt="ウイルスインジェクション" width="868" height="531" loading="lazy">
+        <div class="gd-detail" hidden><ul>
+            <li><strong>実装：</strong>シーズン3 Reloaded・ブロークンミラー作戦（Act2）</li>
+            <li><strong>出現条件：</strong>ブロークンミラー作戦をクリア＋同じ試合でギルドストライクボスを撃破すると出現</li>
+            <li><strong>発生場所：</strong>コロシアム（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
+            <li><strong>内容：</strong>ナイトメア難度のウェーブを凌ぎ、専用ボスを撃破する</li>
+            <li><strong>報酬：</strong>ナイトメアスキル</li>
+          </ul></div>
+      </button>
+      <button type="button" class="gd-card" data-yt="Gf9Ks_P827s" data-name="コマンドキラー（Command Killer）">
+        <img src="assets/img/glitch/command-killer.webp" alt="コマンドキラー" width="868" height="531" loading="lazy">
+        <div class="gd-detail" hidden><ul>
+            <li><strong>実装：</strong>シーズン4・ウォールブレーカー作戦（Act3）</li>
+            <li><strong>出現条件：</strong>ウォールブレーカー作戦をクリア＋同じ試合でギルドストライクボスを撃破すると出現</li>
+            <li><strong>内容：</strong>6ウェーブを凌ぎ、ボスを撃破する</li>
+            <li><strong>報酬：</strong>ナイトメアスキル</li>
+          </ul></div>
+      </button>
+      <button type="button" class="gd-card" data-yt="74TGQCJwViM" data-name="メインターゲット（英語版：Prime Target）">
+        <img src="assets/img/glitch/prime-target.webp" alt="メインターゲット" width="868" height="531" loading="lazy">
+        <div class="gd-detail" hidden><ul>
+            <li><strong>実装：</strong>シーズン4 Reloaded・キングキラー作戦（Act4）</li>
+            <li><strong>出現条件：</strong>キングキラー作戦の最終ステップ。Terminal Vectorアクティビティ経由で到達。Coastal Security南の島に出現</li>
+            <li><strong>内容：</strong>3つのセクターで、3体のグリッチボスを制限時間内に撃破する</li>
+            <li><strong>報酬：</strong>ナイトメアスキル（スキン・カモ等の報酬も）</li>
+          </ul></div>
+      </button>
+    </div>
+      </div>
+    </details>
+
+    <h3>その他</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>名称</th><th>内容</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-label="名称">パワーノード回収（ウィークリーミッション）</td>
+            <td data-label="内容">「パワーノードを回収せよ」というウィークリーミッション。パワーノードは建物の上などにある、青く光るキューブ型のオブジェクト</td>
+            <td data-label="備考">検索しても情報が出てこなかったため、実プレイで確認した情報</td>
+          </tr>
+          <tr>
+            <td data-label="名称">潜入アクティビティ：「敵の物体」を破壊する</td>
+            <td data-label="内容">エリア内で敵モンスターが何かに擬態している。探して撃つと正体を現すので、それを倒す</td>
+            <td data-label="備考">正解となる擬態対象の法則はまだ不明。確認例：エリア3の家の中にあるソファ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <details class="wcat" style="margin-top:28px;">
       <summary><span class="wcat-ttl">プレステージ と 復帰をリセット の違い</span><span class="wcat-chevron">▾</span></summary>
       <div style="padding:14px;">
@@ -1670,29 +1952,6 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
       </div>
     </details>
 
-    <h3>アクティビティ・ミッション詳細</h3>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>名称</th><th>内容</th><th>備考</th></tr></thead>
-        <tbody>
-          <tr>
-            <td data-label="名称">バーンラン（Burn Run）<span class="box-tag" style="background:rgba(235,83,44,0.22);color:#ffb59e;border-color:var(--color-accent);">シーズン5</span></td>
-            <td data-label="内容">爆弾搭載車で炎のアーチのコースを制限時間内に走破する新アサインメント。Fear系の敵・オブジェクトを轢くと時間延長。修理レンチ・スピードブーストで車を維持</td>
-            <td data-label="備考">2026/07/23（シーズン5）実装。公式パッチノート情報</td>
-          </tr>
-          <tr>
-            <td data-label="名称">パワーノード回収（ウィークリーミッション）</td>
-            <td data-label="内容">「パワーノードを回収せよ」というウィークリーミッション。パワーノードは建物の上などにある、青く光るキューブ型のオブジェクト</td>
-            <td data-label="備考">検索しても情報が出てこなかったため、実プレイで確認した情報</td>
-          </tr>
-          <tr>
-            <td data-label="名称">潜入アクティビティ：「敵の物体」を破壊する</td>
-            <td data-label="内容">エリア内で敵モンスターが何かに擬態している。探して撃つと正体を現すので、それを倒す</td>
-            <td data-label="備考">正解となる擬態対象の法則はまだ不明。確認例：エリア3の家の中にあるソファ</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
     <details class="wcat" style="margin-top:16px;">
       <summary><span class="wcat-ttl">詰まったとき</span><span class="wcat-chevron">▾</span></summary>
@@ -1784,88 +2043,6 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
     <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
   </section>
 
-  <section id="glitches">
-    <h2>グリッチ一覧</h2>
-    <p class="lead">グリッチ（グリッチフラクチャー）は、通常のアヴァロンマップ外で行われる特殊アクティビティ。対応オペレーションをクリアし、同じ試合でギルドストライクボスを倒すと出現します。発生場所は多くが固定のランドマーク（実機確認済み）。カードをクリックすると各グリッチの詳細が開きます。</p>
-    <div class="note"><strong>報酬について：</strong>グリッチをクリアすると「ナイトメアスキル」（最強クラスのパッシブ強化。1つだけ装備可・2回強化可・フル強化でCR+3）が得られます。推奨CRは45以上、エキゾチック武器の持ち込み推奨。</div>
-    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>グリッチカードをクリックすると詳細が開きます。</p>
-    <div class="op-grid">
-      <button type="button" class="op-card weapon-card">
-        <img src="assets/img/glitch.webp" alt="グリッチフラクチャー" loading="lazy">
-        <div class="op-name">ルートクラッシャー</div>
-        <div class="op-en">Root Crasher</div>
-        <div class="enemy-detail" hidden data-title="ルートクラッシャー">
-          <ul>
-            <li><strong>実装：</strong>シーズン2</li>
-            <li><strong>出現条件：</strong>ギルドストライクの「ストライクボス」を倒すと発生することがある</li>
-            <li><strong>発生場所：</strong>解体工場（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
-            <li><strong>内容：</strong>地図外の隔離された体験。破損・汚染されたC-Linkデータの中に引きずり込まれ、複数ウェーブの敵を凌いで「グリッチボス」を撃破する</li>
-            <li><strong>備考：</strong>グリッチというシステム自体がシーズン2で初めて追加された、最初のグリッチ。英語名は Root Crasher</li>
-            <li><strong>攻略動画：</strong><a href="https://www.youtube.com/watch?v=wI671tfKY20&t=3s" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--color-accent-teal-light);font-weight:700;">YouTubeで見る ▶</a></li>
-          </ul>
-        </div>
-      </button>
-      <button type="button" class="op-card weapon-card">
-        <img src="assets/img/glitch.webp" alt="グリッチフラクチャー" loading="lazy">
-        <div class="op-name">リンクフォージャー</div>
-        <div class="op-en">Link Forger</div>
-        <div class="enemy-detail" hidden data-title="リンクフォージャー（Link Forger）">
-          <ul>
-            <li><strong>実装：</strong>シーズン3・ポイズンピル作戦（Act1）</li>
-            <li><strong>出現条件：</strong>ポイズンピル作戦をクリア＋同じ試合でギルドストライクボスを撃破すると、Tacマップに出現</li>
-            <li><strong>発生場所：</strong>旧武器庫（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
-            <li><strong>内容：</strong>フラクチャーシャードを集め、メカ型ボス「Skybreaker」を撃破する</li>
-            <li><strong>報酬：</strong>ナイトメアスキル</li>
-            <li><strong>攻略動画：</strong><a href="https://www.youtube.com/watch?v=vMoWnsDsDXE&t=17s" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--color-accent-teal-light);font-weight:700;">YouTubeで見る ▶</a></li>
-          </ul>
-        </div>
-      </button>
-      <button type="button" class="op-card weapon-card">
-        <img src="assets/img/glitch.webp" alt="グリッチフラクチャー" loading="lazy">
-        <div class="op-name">ウイルスインジェクション</div>
-        <div class="op-en">Virus Injection</div>
-        <div class="enemy-detail" hidden data-title="ウイルスインジェクション（Virus Injection）">
-          <ul>
-            <li><strong>実装：</strong>シーズン3 Reloaded・ブロークンミラー作戦（Act2）</li>
-            <li><strong>出現条件：</strong>ブロークンミラー作戦をクリア＋同じ試合でギルドストライクボスを撃破すると出現</li>
-            <li><strong>発生場所：</strong>コロシアム（実機確認・固定）。推奨戦闘評価60／ナイトメア</li>
-            <li><strong>内容：</strong>ナイトメア難度のウェーブを凌ぎ、専用ボスを撃破する</li>
-            <li><strong>報酬：</strong>ナイトメアスキル</li>
-            <li><strong>攻略動画：</strong><a href="https://www.youtube.com/watch?v=GKDb5HEd5Qo&t=520s" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--color-accent-teal-light);font-weight:700;">YouTubeで見る ▶</a></li>
-          </ul>
-        </div>
-      </button>
-      <button type="button" class="op-card weapon-card">
-        <img src="assets/img/glitch.webp" alt="グリッチフラクチャー" loading="lazy">
-        <div class="op-name">コマンドキラー</div>
-        <div class="op-en">Command Killer</div>
-        <div class="enemy-detail" hidden data-title="コマンドキラー（Command Killer）">
-          <ul>
-            <li><strong>実装：</strong>シーズン4・ウォールブレーカー作戦（Act3）</li>
-            <li><strong>出現条件：</strong>ウォールブレーカー作戦をクリア＋同じ試合でギルドストライクボスを撃破すると出現</li>
-            <li><strong>内容：</strong>6ウェーブを凌ぎ、ボスを撃破する</li>
-            <li><strong>報酬：</strong>ナイトメアスキル</li>
-            <li><strong>攻略動画：</strong><a href="https://www.youtube.com/watch?v=Gf9Ks_P827s&t=33s" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--color-accent-teal-light);font-weight:700;">YouTubeで見る ▶</a></li>
-          </ul>
-        </div>
-      </button>
-      <button type="button" class="op-card weapon-card">
-        <img src="assets/img/glitch.webp" alt="グリッチフラクチャー" loading="lazy">
-        <div class="op-name">メインターゲット</div>
-        <div class="op-en">Prime Target</div>
-        <div class="enemy-detail" hidden data-title="メインターゲット（英語版：Prime Target）">
-          <ul>
-            <li><strong>実装：</strong>シーズン4 Reloaded・キングキラー作戦（Act4）</li>
-            <li><strong>出現条件：</strong>キングキラー作戦の最終ステップ。Terminal Vectorアクティビティ経由で到達。Coastal Security南の島に出現</li>
-            <li><strong>内容：</strong>3つのセクターで、3体のグリッチボスを制限時間内に撃破する</li>
-            <li><strong>報酬：</strong>ナイトメアスキル（スキン・カモ等の報酬も）</li>
-            <li><strong>攻略動画：</strong><a href="https://www.youtube.com/watch?v=74TGQCJwViM&t=6s" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--color-accent-teal-light);font-weight:700;">YouTubeで見る ▶</a></li>
-          </ul>
-        </div>
-      </button>
-    </div>
-    <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
-  </section>
 
   <!-- ============================================
        6. ゲームルール・仕様メモ
@@ -2181,7 +2358,7 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
           <div class="wimg-wrap"><img src="assets/weapons/tr51para.webp" alt="TR51-PARA" loading="lazy"></div>
           <div class="wname">TR51-PARA</div>
         </div>
-        <div class="wchips"><span class="wchip" style="background:rgba(235,83,44,.18);border-color:var(--color-accent);color:#ffb59e;">未確認</span></div>
+        <div class="wchips"><span class="wchip">狙い撃ち</span></div>
       </div>
     </div>
     </details>
@@ -2277,7 +2454,7 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
           <div class="wimg-wrap"><img src="assets/weapons/vmp.webp" alt="VMP" loading="lazy"></div>
           <div class="wname">VMP</div>
         </div>
-        <div class="wchips"><span class="wchip" style="background:rgba(235,83,44,.18);border-color:var(--color-accent);color:#ffb59e;">未確認</span></div>
+        <div class="wchips"><span class="wchip">ロングショット</span><span class="wchip">近接リロード</span><span class="wchip">ウルトラライト</span></div>
       </div>
     </div>
     </details>
@@ -2510,7 +2687,7 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
           <div class="wimg-wrap"><img src="assets/weapons/roc20mm.webp" alt="ROC 20MM" loading="lazy"></div>
           <div class="wname">ROC 20MM</div>
         </div>
-        <div class="wchips"><span class="wchip" style="background:rgba(235,83,44,.18);border-color:var(--color-accent);color:#ffb59e;">未確認</span></div>
+        <div class="wchips"><span class="wchip">リロード切替</span></div>
       </div>
     </div>
     </details>
@@ -2564,7 +2741,8 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
           <div class="wimg-wrap"><img src="assets/weapons/arcblade.webp" alt="ARCBLADE" loading="lazy"></div>
           <div class="wname">ARCBLADE</div>
         </div>
-        <div class="wchips"><span class="wchip" style="background:rgba(235,83,44,.18);border-color:var(--color-accent);color:#ffb59e;">未確認</span></div>
+        <div class="wchips"><span class="wchip">高速</span><span class="wchip">スラッシャー</span></div>
+        <p class="wnote">※エキゾ効果なし</p>
       </div>
       <div class="wcard">
         <div class="wframe">
@@ -2728,6 +2906,134 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
   </section>
 
   <!-- ============================================
+       装備（リーサル・タクティカル）
+       ============================================ -->
+  <section id="equipment">
+    <h2>装備</h2>
+    <p class="lead">リーサル装備・タクティカル装備の一覧です。</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細と動画が開きます。</p>
+    <div class="op-grid eq-grid">
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/frag.mp4">
+        <img src="assets/img/equipment/frag.webp" alt="フラグ" loading="lazy">
+        <div class="op-name">フラグ</div>
+        <div class="eq-desc" hidden>爆破のタイミングが調整可能なグレネード</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/cluster-grenade.mp4">
+        <img src="assets/img/equipment/cluster-grenade.webp" alt="クラスターグレネード" loading="lazy">
+        <div class="op-name">クラスターグレネード</div>
+        <div class="eq-desc" hidden>起爆時に小型の爆発物を拡散するグレネード</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/sticky-grenade.mp4">
+        <img src="assets/img/equipment/sticky-grenade.webp" alt="スティッキーグレネード" loading="lazy">
+        <div class="op-name">スティッキーグレネード</div>
+        <div class="eq-desc" hidden>時限式の粘着グレネード</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/impact-grenade.mp4">
+        <img src="assets/img/equipment/impact-grenade.webp" alt="インパクトグレネード" loading="lazy">
+        <div class="op-name">インパクトグレネード</div>
+        <div class="eq-desc" hidden>着弾時に爆発するグレネード</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/thermite-grenade.mp4">
+        <img src="assets/img/equipment/thermite-grenade.webp" alt="サーモグレネード" loading="lazy">
+        <div class="op-name">サーモグレネード</div>
+        <div class="eq-desc" hidden>一定時間後に爆発する大きな燃料気化ガスを作り出す</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/c4.mp4">
+        <img src="assets/img/equipment/c4.webp" alt="C4" loading="lazy">
+        <div class="op-name">C4</div>
+        <div class="eq-desc" hidden>対象の表面に張り付く大型爆薬。全て使い切ると[RB]で遠隔起爆。[X]2度押しでいつでも起爆可能</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/molotov.mp4">
+        <img src="assets/img/equipment/molotov.webp" alt="モロトフ" loading="lazy">
+        <div class="op-name">モロトフ</div>
+        <div class="eq-desc" hidden>投げた発火武器が炎のエリアを作り出す</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/point-turret.mp4">
+        <img src="assets/img/equipment/point-turret.webp" alt="ポイントターレット" loading="lazy">
+        <div class="op-name">ポイントターレット</div>
+        <div class="eq-desc" hidden>設置可能な小型セントリーターレット。自動で敵を攻撃し、注意を引きつけてダメージを与える</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/needle-drone.mp4">
+        <img src="assets/img/equipment/needle-drone.webp" alt="ニードルドローン" loading="lazy">
+        <div class="op-name">ニードルドローン</div>
+        <div class="eq-desc" hidden>接触と同時に爆発する小型の飛行ドローン。自動または手動操作を切替可能</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/combat-axe.mp4">
+        <img src="assets/img/equipment/combat-axe.webp" alt="コンバットアックス" loading="lazy">
+        <div class="op-name">コンバットアックス</div>
+        <div class="eq-desc" hidden>敵を一撃で倒す投擲用の斧。対象の表面で跳ね返る</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/flashbang.mp4">
+        <img src="assets/img/equipment/flashbang.webp" alt="フラッシュバン" loading="lazy">
+        <div class="op-name">フラッシュバン</div>
+        <div class="eq-desc" hidden>ターゲットの視覚と聴覚を奪う</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/stun-grenade.mp4">
+        <img src="assets/img/equipment/stun-grenade.webp" alt="スタングレネード" loading="lazy">
+        <div class="op-name">スタングレネード</div>
+        <div class="eq-desc" hidden>敵の動きとエイム速度を減速</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/emp-grenade.mp4">
+        <img src="assets/img/equipment/emp-grenade.webp" alt="EMPグレネード" loading="lazy">
+        <div class="op-name">EMPグレネード</div>
+        <div class="eq-desc" hidden>電子機器を無効化または破壊可能。装備、スコアストリーク、敵プレイヤーに有効</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/smoke-grenade.mp4">
+        <img src="assets/img/equipment/smoke-grenade.webp" alt="スモークグレネード" loading="lazy">
+        <div class="op-name">スモークグレネード</div>
+        <div class="eq-desc" hidden>視界を遮り自動照準システムを妨げる煙幕を展開</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/pinpoint-grenade.mp4">
+        <img src="assets/img/equipment/pinpoint-grenade.webp" alt="ピンポイントグレネード" loading="lazy">
+        <div class="op-name">ピンポイントグレネード</div>
+        <div class="eq-desc" hidden>敵に追跡装置を撃ち込むグレネード。タグ付けされた敵はミニマップに表示され、一定時間壁越しに見えるようになる</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/decoy.mp4">
+        <img src="assets/img/equipment/decoy.webp" alt="デコイ" loading="lazy">
+        <div class="op-name">デコイ</div>
+        <div class="eq-desc" hidden>足音と銃声を模倣し、敵を混乱させるグレネード。対象の表面に張り付く</div>
+      </button>
+      <button type="button" class="op-card eq-card" data-video="assets/video/equipment/stim-shot.mp4">
+        <img src="assets/img/equipment/stim-shot.webp" alt="スティムショット" loading="lazy">
+        <div class="op-name">スティムショット</div>
+        <div class="eq-desc" hidden>傷の回復を早める軍用興奮剤</div>
+      </button>
+    </div>
+    <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
+  </section>
+
+  <!-- ============================================
+       キルストリーク
+       ============================================ -->
+  <section id="killstreak">
+    <h2>キルストリーク</h2>
+    <p class="lead">キルストリークの一覧です。</p>
+    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると動画が開きます。</p>
+    <div class="ks-grid">
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/ldbr.mp4">
+        <img src="assets/img/killstreak/ldbr.webp" alt="LDBR" loading="lazy">
+      </button>
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/sentry-turret.mp4">
+        <img src="assets/img/killstreak/sentry-turret.webp" alt="セントリーターレット" loading="lazy">
+      </button>
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/dawg.mp4">
+        <img src="assets/img/killstreak/dawg.webp" alt="D.A.W.G ユニット" loading="lazy">
+      </button>
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/rc-xd.mp4">
+        <img src="assets/img/killstreak/rc-xd.webp" alt="RC-XD" loading="lazy">
+      </button>
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/gravemaker.mp4">
+        <img src="assets/img/killstreak/gravemaker.webp" alt="グレイブメーカー" loading="lazy">
+      </button>
+      <button type="button" class="ks-card" data-video="assets/video/killstreak/rhino.mp4">
+        <img src="assets/img/killstreak/rhino.webp" alt="ライノ" loading="lazy">
+      </button>
+    </div>
+    <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
+  </section>
+
+
+  <!-- ============================================
        9. ストーリー年表（シーズン別アコーディオン）
        ============================================ -->
   <section id="operators">
@@ -2851,12 +3157,47 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
     <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細（特徴・攻撃パターン）が開きます。</p>
     <div class="op-grid">
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/amalgam.webp" alt="アマルガム" loading="lazy">
-        <div class="op-name">アマルガム</div>
-        <div class="op-en">Amalgam</div>
+        <img src="assets/enemies/scourge.webp" alt="スカージ" loading="lazy">
+        <div class="op-name">スカージ</div>
+        <div class="op-en">Scourge</div>
         <div class="enemy-detail" hidden>
-          <p><strong>特徴：</strong>複数体のゾンビが合体したような姿</p>
-          <p><strong>攻撃パターン：</strong>腕を伸ばして噛み付いて攻撃</p>
+          <p><strong>特徴：</strong>蜘蛛型のゾンビ</p>
+          <p><strong>攻撃パターン：</strong>飛びかかって攻撃してくる</p>
+        </div>
+      </button>
+      <button type="button" class="op-card enemy-card">
+        <img src="assets/enemies/infester.webp" alt="インフェスター" loading="lazy">
+        <div class="op-name">インフェスター</div>
+        <div class="op-en">Infester</div>
+        <div class="enemy-detail" hidden>
+          <p><strong>特徴：</strong>飛行型の敵</p>
+          <p><strong>攻撃パターン：</strong>液体を飛ばして攻撃してくる</p>
+        </div>
+      </button>
+      <button type="button" class="op-card enemy-card">
+        <img src="assets/enemies/fear.webp" alt="フィアーエネミー" loading="lazy">
+        <div class="op-name">フィアーエネミー</div>
+        <div class="op-en">Fear</div>
+        <div class="enemy-detail" hidden>
+          <p><strong>特徴：</strong>基本となるゾンビ型の敵</p>
+          <p><strong>攻撃パターン：</strong>足が速く、走って距離を詰めて接近攻撃してくる</p>
+        </div>
+      </button>
+      <button type="button" class="op-card enemy-card">
+        <img src="assets/enemies/toxic-fear.webp" alt="トキシックフィアー" loading="lazy">
+        <div class="op-name">トキシックフィアー</div>
+      </button>
+      <button type="button" class="op-card enemy-card">
+        <img src="assets/enemies/twisted-fear.webp" alt="ツイステッドフィアー" loading="lazy">
+        <div class="op-name">ツイステッドフィアー</div>
+      </button>
+      <button type="button" class="op-card enemy-card">
+        <img src="assets/enemies/mangler.webp" alt="モーラー" loading="lazy">
+        <div class="op-name">モーラー</div>
+        <div class="op-en">Mangler</div>
+        <div class="enemy-detail" hidden>
+          <p><strong>特徴：</strong>通常の敵より体が大きく、重装甲を身にまとっている</p>
+          <p><strong>攻撃パターン：</strong>何かを喋っている（詳細不明）</p>
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
@@ -2869,12 +3210,12 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/mangler.webp" alt="モーラー" loading="lazy">
-        <div class="op-name">モーラー</div>
-        <div class="op-en">Mangler</div>
+        <img src="assets/enemies/amalgam.webp" alt="アマルガム" loading="lazy">
+        <div class="op-name">アマルガム</div>
+        <div class="op-en">Amalgam</div>
         <div class="enemy-detail" hidden>
-          <p><strong>特徴：</strong>通常の敵より体が大きく、重装甲を身にまとっている</p>
-          <p><strong>攻撃パターン：</strong>何かを喋っている（詳細不明）</p>
+          <p><strong>特徴：</strong>複数体のゾンビが合体したような姿</p>
+          <p><strong>攻撃パターン：</strong>腕を伸ばして噛み付いて攻撃</p>
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
@@ -2896,48 +3237,29 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/fear.webp" alt="フィアーエネミー" loading="lazy">
-        <div class="op-name">フィアーエネミー</div>
-        <div class="op-en">Fear</div>
-        <div class="enemy-detail" hidden>
-          <p><strong>特徴：</strong>基本となるゾンビ型の敵</p>
-          <p><strong>攻撃パターン：</strong>足が速く、走って距離を詰めて接近攻撃してくる</p>
-        </div>
+        <img src="assets/enemies/oscar.webp" alt="O.S.C.A.R." loading="lazy">
+        <div class="op-name">O.S.C.A.R.</div>
       </button>
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/scourge.webp" alt="スカージ" loading="lazy">
-        <div class="op-name">スカージ</div>
-        <div class="op-en">Scourge</div>
-        <div class="enemy-detail" hidden>
-          <p><strong>特徴：</strong>蜘蛛型のゾンビ</p>
-          <p><strong>攻撃パターン：</strong>飛びかかって攻撃してくる</p>
-        </div>
+        <img src="assets/enemies/shadow-overlord.webp" alt="シャドウオーバーロード" loading="lazy">
+        <div class="op-name">シャドウオーバーロード</div>
       </button>
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/infester.webp" alt="インフェスター" loading="lazy">
-        <div class="op-name">インフェスター</div>
-        <div class="op-en">Infester</div>
-        <div class="enemy-detail" hidden>
-          <p><strong>特徴：</strong>飛行型の敵</p>
-          <p><strong>攻撃パターン：</strong>液体を飛ばして攻撃してくる</p>
-        </div>
+        <img src="assets/enemies/sualk-rebu.webp" alt="スウラク・バーウー" loading="lazy">
+        <div class="op-name">スウラク・バーウー</div>
+        <div class="op-en">SUALK REBU</div>
       </button>
-    </div>
-
-    <h3 style="margin-top:28px;">ワールドボス</h3>
-    <p class="enemy-hint"><svg class="ic-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9-6.6 1.5L10 20z"/></svg>カードをクリックすると詳細（出現条件・攻略・報酬）が開きます。</p>
-    <div class="op-grid">
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/elderdisciple.webp" alt="フォークナー" loading="lazy">
-        <div class="op-name">フォークナー</div>
-        <div class="op-en">Falkner</div>
+        <img src="assets/enemies/zursa.webp" alt="ズーサ" loading="lazy">
+        <div class="op-name">ズーサ</div>
+        <div class="op-en">Zursa</div>
+        <div class="op-en" style="color:var(--hud);font-weight:700;">「乗っ取られた車列」</div>
         <div class="enemy-detail" hidden>
           <ul>
-            <li><strong>見た目：</strong>出現時はエルダーディサイプルと同じ姿。倒すと頭のない人間の体だけが地面に横たわっており、本体は人間と推測される</li>
-            <li><strong>出現場所・条件：</strong>マップ南西端の隔離された島。咲いている赤黒い花を破壊し、表示される数値が100%になると島のヘリポートに本物のボス「フォークナー」が出現</li>
-            <li><strong>攻略手順：</strong>倒した後、死体を確認するとミッションクリアとなり専用エンディングが流れて任務終了</li>
-            <li><strong>撃破報酬：</strong>エキゾチック武器ケースが確定ドロップ</li>
-            <li><strong>注意：</strong>討伐後、死体にインタラクトするとその時点でミッションクリアが確定する。武器ケースからの試し撃ち・交換作業中にうっかり死体へ触れると、意図しない所持状態のまま確定してしまう可能性があるため注意</li>
+            <li><strong>出現場所・条件：</strong>ミッション「乗っ取られた車列」で、巡回している3台の装甲車を破壊すると出現</li>
+            <li><strong>見た目：</strong>腐ったクマのような姿。顔などに蜂の塊（巣？）が付着しており、その塊ごと飛んでくる</li>
+            <li><strong>撃破報酬：</strong>エキゾチック武器ケースを確定ドロップ</li>
+            <li><strong>【2026/07公式確認】：</strong>公式パッチノートによると、このボスに関連するアクティビティは「Possessed Convoy」と呼ばれる（Possessed Guild Convoyを破壊してズーサを撃破する内容）</li>
           </ul>
         </div>
       </button>
@@ -2957,24 +3279,22 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/zursa.webp" alt="ズーサ" loading="lazy">
-        <div class="op-name">ズーサ</div>
-        <div class="op-en">Zursa</div>
-        <div class="op-en" style="color:var(--hud);font-weight:700;">ミッション名：乗っ取られた車列</div>
-        <div class="enemy-detail" hidden>
+        <img src="assets/enemies/hel-a27.webp" alt="HEL-A27" loading="lazy">
+        <div class="op-name">HEL-A27</div>
+        <div class="op-en" style="color:var(--hud);font-weight:700;">「アヴァロンの巨像」</div>
+        <div class="enemy-detail" hidden data-title="巨大ロボット アヴァロンの巨像「HEL-A27」">
           <ul>
-            <li><strong>出現場所・条件：</strong>ミッション「乗っ取られた車列」で、巡回している3台の装甲車を破壊すると出現</li>
-            <li><strong>見た目：</strong>腐ったクマのような姿。顔などに蜂の塊（巣？）が付着しており、その塊ごと飛んでくる</li>
-            <li><strong>撃破報酬：</strong>エキゾチック武器ケースを確定ドロップ</li>
-            <li><strong>【2026/07公式確認】：</strong>公式パッチノートによると、このボスに関連するアクティビティは「Possessed Convoy」と呼ばれる（Possessed Guild Convoyを破壊してズーサを撃破する内容）</li>
+            <li><strong>出現場所・条件：</strong>ミッション発生時に通知が来る。地面から指のようなものが出現し、赤い部分にインタラクトするとロボットの手足が生えてくる。倒し続けて100%まで貯まるとロボット本体が召喚される</li>
+            <li><strong>攻略手順：</strong>足の裏または背中から内部へ侵入可能。内部では敵を倒していると床の一部が赤く光り、踏むと赤い光が走ってどこかの壁/天井のランプが点灯するので、それを破壊。これを繰り返すと中央天井のコアのバリアが解除され攻撃可能になる。破壊を繰り返すと撃破。終了後は数秒以内に出口から脱出するか、上にジャンプして頭部へ行き任務終了するかの2択</li>
+            <li><strong>撃破報酬：</strong>オペレーターにエキゾチックスキルが付くケースをドロップ</li>
           </ul>
         </div>
       </button>
       <button type="button" class="op-card enemy-card">
         <img src="assets/enemies/zrex.webp" alt="ゾンビザウルス" loading="lazy">
         <div class="op-name">ゾンビザウルス</div>
-        <div class="op-en">Z-REX（巨大）</div>
-        <div class="op-en" style="color:var(--hud);font-weight:700;">ミッション名：トキシックタイラント</div>
+        <div class="op-en">Z-REX</div>
+        <div class="op-en" style="color:var(--hud);font-weight:700;">「トキシックタイラント」</div>
         <div class="enemy-detail" hidden data-title="ゾンビザウルス（ミッション名：トキシックタイラント）">
           <ul>
             <li><strong>出現場所・条件：</strong>ミッション発生時に通知が来る。ミッションエリア各所にひび割れたガラス状のものが出現</li>
@@ -2982,18 +3302,6 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
             <li><strong>見た目：</strong>ゾンビのティラノサウルスのような姿</li>
             <li><strong>撃破報酬：</strong>オペレーターにエキゾチックスキルが付くケースをドロップ</li>
             <li><strong>名称：</strong>ミッション名は「トキシックタイラント」。ボス戦のHPバー表示名は「ゾンビザウルス」（2026/07確認）</li>
-          </ul>
-        </div>
-      </button>
-      <button type="button" class="op-card enemy-card">
-        <img src="assets/enemies/hel-a27.webp" alt="HEL-A27" loading="lazy">
-        <div class="op-name">アヴァロンの巨像</div>
-        <div class="op-en">HEL-A27（巨大）</div>
-        <div class="enemy-detail" hidden data-title="巨大ロボット アヴァロンの巨像「HEL-A27」">
-          <ul>
-            <li><strong>出現場所・条件：</strong>ミッション発生時に通知が来る。地面から指のようなものが出現し、赤い部分にインタラクトするとロボットの手足が生えてくる。倒し続けて100%まで貯まるとロボット本体が召喚される</li>
-            <li><strong>攻略手順：</strong>足の裏または背中から内部へ侵入可能。内部では敵を倒していると床の一部が赤く光り、踏むと赤い光が走ってどこかの壁/天井のランプが点灯するので、それを破壊。これを繰り返すと中央天井のコアのバリアが解除され攻撃可能になる。破壊を繰り返すと撃破。終了後は数秒以内に出口から脱出するか、上にジャンプして頭部へ行き任務終了するかの2択</li>
-            <li><strong>撃破報酬：</strong>オペレーターにエキゾチックスキルが付くケースをドロップ</li>
           </ul>
         </div>
       </button>
@@ -3006,104 +3314,177 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
        7. ミッション概要
        ============================================ -->
   <section id="story-timeline">
-    <h2>ストーリー年表（シーズンの流れ）</h2>
-    <p class="lead">エンドゲームを初めて遊ぶ人が、世界観にグッと入り込めるように——各シーズンの物語の流れをまとめました。</p>
-    <div class="note">
-      <strong><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="16.7" r="0.6" fill="currentColor" stroke="none"/></svg>ストーリーのネタバレを含みます。</strong> 各シーズンは初期状態で閉じています。読みたいシーズンをクリックして開いてください。
+    <h2>エンドゲームの物語をたどる</h2>
+    <p class="lead">本編の先で何が起き、どの作戦へつながるのか。シーズン1〜6をたどりエンドゲームをより楽しみましょう！</p>
+
+    <div class="st-keywords">
+      <div class="st-keyword">
+        <h4><span class="st-kw">C-Link</span><span class="st-alias">（電脳リンク／神経リンク）</span></h4>
+        <p>オペレーターたちが使用する、脳とコンピューターをつなぐ最先端の神経技術。BO7本編からエンドゲームへと続く物語の中心となる技術です。</p>
+      </div>
+      <div class="st-keyword">
+        <h4><span class="st-kw">TACCOM</span><span class="st-alias">（タッコム／作戦司令部）</span></h4>
+        <p>前線のオペレーターに指示を送り、支援要請を受けてUAV（無人偵察機）やケアパッケージなどの航空支援を管理・手配するシステム。プレイ中に繰り返し聞こえる司令やアナウンスにも登場します。</p>
+        <p class="st-example">レーザーで座標を指定してミサイル支援を要請する場面。「〇〇（オペレーター）が火力支援を要請する！」というセリフも、タッコムへの支援要請の一例です。</p>
+      </div>
     </div>
 
-    <div class="season-list">
+    <h3 class="st-heading">シーズン毎のストーリー内容</h3>
+    <nav class="st-nav" aria-label="シーズンを選ぶ"><a href="#story-s1">シーズン1</a><a href="#story-s2">シーズン2</a><a href="#story-s3">シーズン3</a><a href="#story-s4">シーズン4</a><a href="#story-s5">シーズン5</a><a href="#story-s6">シーズン6</a></nav>
+    <p class="st-note">概要は先に読めます。詳しい展開には本編・各シーズンのネタバレを含みます。</p>
 
-      <details class="season">
-        <summary>
-          <span class="season-badge">シーズン1</span>
-          <span class="season-ttl">エンドゲームの結末<span class="season-sub">　ドーンのクーデターと、フォークナー討伐</span></span>
-          <span class="season-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="season-body">
-          <h4>キャンペーン終了時点の状況</h4>
-          <p>キャンペーン本編では、デイビッド・メイソン率いるJSOCがギルドを打倒し、「敗北の灰から這い上がる」ほどの大打撃を与えます。しかしその隙を突いたのが、CEOエマ・ケーガンの信頼できる右腕だった<span class="term">アルデン・ドーン</span>でした。</p>
-          <h4>クーデターという裏切り</h4>
-          <p>ドーンは無慈悲なクーデターを起こし、ケーガンを永久追放して自らギルドの新たなトップの座に就きます。彼のビジョンには一切の情け容赦がなく、あらゆる犠牲を払ってでもデイビッド・メイソンを捕らえ、JSOCエリートだけが持つ最先端の神経技術「<span class="term">電脳リンク（C-Link）</span>」に埋め込まれた秘密を解き明かすことを目論みます。公式の煽り文句を借りると、これは単なる復讐ではなく「血と野望に導かれた新時代の幕開け」とされています。</p>
-          <h4>フォークナー討伐イベント</h4>
-          <p>シーズン1のエンドゲームに実装された討伐イベントの相手は、ギルドのバイオエンジニアリング部門責任者ギデオン・フォークナー博士。彼は前作BO6の主人公ウィリアム・"ケース"・カルデロンの遺体をギルドが回収し、そこから威力を最大限まで増幅させて生み出した巨大兵器「アヴァロンの巨像（ロボットHEL-A27）」を操っていました。プレイヤーはアヴァロン各地でこの巨大ロボットの信号を追い、コアを破壊することでイベントをクリアします。</p>
-          <div class="season-summary-box">
-            <strong>この時点のまとめ：</strong> 表のギルドのトップはドーンにすり替わり、ケーガンは行方不明（追放）状態。デイビッド・メイソンは狙われる立場になり、電脳リンクの秘密を奪われる危機に晒されます。
+    <div class="st-list">
+      <article class="st-card" id="story-s1">
+        <p class="st-eyebrow">SEASON 01</p>
+        <h3>本編の先に続く、ギルドとの戦い</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">本編で打撃を受けたギルドが再び動き出す時期。メイソンたちの次の戦いを知る出発点です。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>キャンペーン終了時点の状況</h4>
+            <p>キャンペーン本編では、デイビッド・メイソン率いるJSOCがギルドを打倒し、「敗北の灰から這い上がる」ほどの大打撃を与えます。しかしその隙を突いたのが、CEOエマ・ケーガンの信頼できる右腕だった<span class="term">アルデン・ドーン</span>でした。</p>
+            <h4>ドーンの台頭とC-Linkへの狙い</h4>
+            <p>ギルドの敗北後、エマ・ケーガンの右腕だったアルデン・ドーンが動き出します。彼が狙うのはデイビッド・メイソンの捕獲と、JSOCの精鋭が使う神経技術「<span class="term">電脳リンク（C-Link）</span>」の秘密です。組織に打撃を与えた後も、メイソンたちの戦いは続いていきます。</p>
+            <h4>本編から続くフォークナーとの戦い</h4>
+            <p>アヴァロンで待ち受けるのは、フォークナーと巨大兵器「<span class="term">アヴァロンの巨像</span>」との戦い。本編の先に続くこの戦いを背景に、ギルドとJSOCの対立をたどっていきます。</p>
+            <div class="season-summary-box"><strong>物語のつながり：</strong> ギルドとの戦いは終わらず、次の焦点はメイソンとC-Linkの技術へ移ります。</div>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/s12QVBPX94w?rel=0&amp;playsinline=1" title="シーズン01 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/toxic-tyrant.webp" alt="トキシックタイラント" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/colossus-of-avalon.webp" alt="アヴァロンの巨像" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/wraith-wing.webp" alt="レイスウイング" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/toxin-source.webp" alt="毒の出処" loading="lazy" decoding="async"></figure></div>
+            </div>
           </div>
-        </div>
-      </details>
-
-      <details class="season">
-        <summary>
-          <span class="season-badge">シーズン2</span>
-          <span class="season-ttl">プロジェクト・シナプス<span class="season-sub">　ギルドストライク、グリッチ追加、ジャベリン潜入</span></span>
-          <span class="season-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="season-body">
-          <h4>冒頭の状況</h4>
-          <p>「ギルドは倒れたが、まだ終わっていない」という煽り文句で幕を開けます。新たなトップとなったアルデン・ドーンには、秘密兵器とも言うべき重要な協力者がいました。神経科学者<span class="term">ヴィクトリア・アットウッド</span>です。</p>
-          <h4>「プロジェクト・シナプス」とデイビッド・メイソン</h4>
-          <p>シーズン1のクーデターでデイビッド・メイソンを拘束したドーンは、アットウッドと緊密に連携し、メイソンの精神を利用して電脳リンク（C-Link）技術の再現を試みる「プロジェクト・シナプス」を始動させます。</p>
-          <h4>エンドゲームでのドーンの反撃</h4>
-          <p>ドーンはJSOCチームの根絶を狙い、アヴァロン各地に隠しておいた<span class="term">クレードル（貯蔵庫）</span>を起爆させる「ギルドストライク」を仕掛けてきます。これが発生すると、その一帯は通常より遥かに危険な「<span class="term">ナイトメアゾーン</span>」と化し、討伐対象となる「ストライクボス」が出現します。シーズン中盤にはさらに深い仕掛けとして「<span class="term">グリッチ</span>」が追加されました。ストライクボスを倒すと発生することがある、地図外の隔離された体験で、プレイヤーは破損・汚染されたC-Linkデータの中に引きずり込まれ、複数ウェーブの敵を凌いで「グリッチボス」を倒す必要があります。</p>
-          <h4>ストーリーの結末（シーズン3への橋渡し）</h4>
-          <p>カルマは、ギルドへの反撃として"ジャベリン"ことコール・ドノヴァンという工作員を送り込みます。ジャベリンは北極圏上空の国際空域からギルド施設へ降下し、敵の脅威を巧みに無力化していきます。しかしそこに、自律型ロボット「ライノ」を従えたヴィクトリア・アットウッド本人が現れ、戦況は一気に緊迫します。ところが実はこの対峙が起きた時点で、ジャベリンはすでにカルマの支援を受けて目的を達成済みでした。電脳リンクを使ってギルドのシステムに侵入し、彼らの致命的な技術情報を盗み出していたのです。</p>
-        </div>
-      </details>
-
-      <details class="season">
-        <summary>
-          <span class="season-badge">シーズン3</span>
-          <span class="season-ttl">ポイズンピル作戦<span class="season-sub">　リンクフォージャー解禁、ブロークンミラー作戦</span></span>
-          <span class="season-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="season-body">
-          <h4>リンクフォージャー解禁</h4>
-          <p>新たなグリッチ（地図外の隔離戦闘イベント）「リンクフォージャー」への直通アクセスが解禁されます。</p>
-          <h4>「ポイズンピル作戦」開始</h4>
-          <p>ジャベリンが仕込んだハッキングの成果を、JSOC側が本格的に起動・利用していく作戦です。</p>
-          <h4>「ブロークンミラー作戦」</h4>
-          <p>ギルドのネットワークやアヴァロン各地に広がる毒素・汚染との絡みが引き続き描かれています。</p>
-        </div>
-      </details>
-
-      <details class="season">
-        <summary>
-          <span class="season-badge">シーズン4</span>
-          <span class="season-ttl">メイソン拘束からの二段構え<span class="season-sub">　ウォールブレーカー作戦、キングキラー作戦</span></span>
-          <span class="season-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="season-body">
-          <h4>開幕の状況</h4>
-          <p>シーズン4開幕時点で、デイビッド・メイソンはギルドに捕らえられているという衝撃的な展開になっています。一方でスペクターツーはギルド内部の協力者を得て攻勢に転じ、カルマが開発を進めていた「ギルド殲滅ウイルス」もいよいよ実戦投入できる段階に。しかしドーンにはまだ最後の切り札が残されています。</p>
-          <h4>「ウォールブレーカー作戦」</h4>
-          <p>アヴァロンに隠されたネットワークハブを捜索し、ハブを発見したらギルドのファイアウォールを突破して司令部ノードへのアクセス権限を獲得。ノードを突破した後は「コマンドキラー グリッチフラクチャー」という新しい隔離戦闘イベントに突入します。シーズン3で仕込んだ「盗んだ技術情報（ジャベリンの成果）」を、ここでついに実戦投入し、ギルドのネットワーク防御そのものを内側から破壊する作戦です。</p>
-          <h4>「キングキラー作戦」</h4>
-          <p>「レオン・ルーク」が登場します。彼はギルドのC-Linkと新たに接続された存在で、JSOCの執拗な干渉に対するギルド側の"答え"。デイビッド・メイソンを直接の標的とする新たな脅威です。</p>
-          <div class="season-summary-box">
-            <strong>まとめ：</strong> シーズン4は「デイビッド・メイソン拘束」という大きなショックから幕を開け、①盗んだ技術でギルドの防衛網を破壊する（ウォールブレーカー作戦）、②その勢いでギルド中枢そのものを叩く（キングキラー作戦）という二段構えの構成になっています。同時にルークやカタリストという新たな"顔"のギルド側オペレーターが投入されており、単なる組織の残党狩りではなく、新たな個人対個人の対立軸も生まれつつある段階と言えそうです。
           </div>
-        </div>
-      </details>
-
-      <details class="season">
-        <summary>
-          <span class="season-badge">シーズン5</span>
-          <span class="season-ttl">バーンランとアビリティ強化<span class="season-sub">　2026/07/23〜（新アサインメント／アビリティブースト）</span></span>
-          <span class="season-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="season-body">
-          <h4>エンドゲームの新要素</h4>
-          <p>シーズン5では、アヴァロンに新アサインメント「<span class="term">バーンラン（Burn Run）</span>」が追加されました。爆弾を積んだ車で炎に包まれたアーチのコースを制限時間内に走り抜けるタイムアタックで、道中のFear系の敵・オブジェクトを轢くと時間が延長されます。</p>
-          <p>あわせて「<span class="term">エキゾチックアビリティブースト</span>」が導入され、メジャー／マイナーアビリティをクールダウン短縮・追加弾薬・追加ダメージ属性などで強化できるようになりました。主にバーンランで出やすいです。</p>
-          <h4>プレイ環境の変化</h4>
-          <p>エンドゲームの無料開放はシーズン5終了まで継続予定で、シーズン6以降はBO7所有者限定になる予定です。</p>
-          <div class="season-summary-box">
-            <strong>メモ：</strong> シーズン5のエンドゲーム更新は「新アクティビティ（バーンラン）＋アビリティ強化」が中心で、公式パッチノート上ではドーン／メイソン／ルークらの新たな物語章は明記されていません。ストーリー面で続きが判明したら追記します。
+        </details>
+      </article>
+      <article class="st-card" id="story-s2">
+        <p class="st-eyebrow">SEASON 02</p>
+        <h3>プロジェクト・シナプス</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">C-Linkを巡る対立が深まる一方、アヴァロンではギルドストライクとグリッチが加わり、戦いの舞台が広がります。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>冒頭の状況</h4>
+            <p>「ギルドは倒れたが、まだ終わっていない」という煽り文句で幕を開けます。新たなトップとなったアルデン・ドーンには、秘密兵器とも言うべき重要な協力者がいました。神経科学者<span class="term">ヴィクトリア・アットウッド</span>です。</p>
+            <h4>「プロジェクト・シナプス」とデイビッド・メイソン</h4>
+            <p>デイビッド・メイソンを拘束したドーンは、アットウッドと緊密に連携し、メイソンの精神を利用して電脳リンク（C-Link）技術の再現を試みる「プロジェクト・シナプス」を始動させます。</p>
+            <h4>エンドゲームでのドーンの反撃</h4>
+            <p>ドーンはJSOCチームの根絶を狙い、アヴァロン各地に隠しておいた<span class="term">クレードル（貯蔵庫）</span>を起爆させる「ギルドストライク」を仕掛けてきます。これが発生すると、その一帯は通常より遥かに危険な「<span class="term">ナイトメアゾーン</span>」と化し、討伐対象となる「ストライクボス」が出現します。シーズン中盤にはさらに深い仕掛けとして「<span class="term">グリッチ</span>」が追加されました。ストライクボスを倒すと発生することがある、地図外の隔離された体験で、プレイヤーは破損・汚染されたC-Linkデータの中に引きずり込まれ、複数ウェーブの敵を凌いで「グリッチボス」を倒す必要があります。</p>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/3sfxBk3b0f4?rel=0&amp;playsinline=1" title="シーズン02 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/cradle.webp" alt="クレードル（ギルドストライク）" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/guild-strike-oscar.webp" alt="ギルドストライクボス O.S.C.A.R." loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/guild-strike-shadow-overlord.webp" alt="ギルドストライクボス シャドウオーバーロード" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/root-crusher.webp" alt="ルートクラッシャー" loading="lazy" decoding="async"></figure></div>
+            </div>
           </div>
-        </div>
-      </details>
-
+          <div class="st-epilogue">
+            <h4>SEASON 02 EPILOGUE</h4>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/XjpUvlcFdOo?rel=0&amp;playsinline=1" title="シーズン02 エピローグ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="st-card" id="story-s3">
+        <p class="st-eyebrow">SEASON 03</p>
+        <h3>通信ルートの確保から、ウイルス開発へ</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">内通者との接続を確立し、ギルドのネットワークを調査。通信データの収集から、反撃に必要なウイルスの開発へ進みます。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-related"><span>このシーズンの作戦</span><span class="st-op">ポイズンピル作戦</span><span class="st-op">ブロークンミラー作戦</span></div>
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>シーズン3への橋渡し：ジャベリンの潜入</h4>
+            <p>カルマは、ギルドへの反撃として"ジャベリン"ことコール・ドノヴァンという工作員を送り込みます。ジャベリンは北極圏上空の国際空域からギルド施設へ降下し、敵の脅威を巧みに無力化していきます。しかしそこに、自律型ロボット「ライノ」を従えたヴィクトリア・アットウッド本人が現れ、戦況は一気に緊迫します。ところが実はこの対峙が起きた時点で、ジャベリンはすでにカルマの支援を受けて目的を達成済みでした。電脳リンクを使ってギルドのシステムに侵入し、彼らの致命的な技術情報を盗み出していたのです。</p>
+            <h4>リンクフォージャー解禁</h4>
+            <p>ポイズンピル作戦の段階を進めると、「<span class="term">リンクフォージャー</span>」のグリッチフラクチャーへつながります。</p>
+            <h4>「ポイズンピル作戦」開始</h4>
+            <p>ギルドがC-Link技術を逆解析したことを受け、JSOCは内通者との通信ルートを確立するため、アヴァロンで通信データを集めます。これが第1章「ポイズンピル作戦」です。</p>
+            <h4>「ブロークンミラー作戦」</h4>
+            <p>内通者との接続を足がかりに、ギルドのネットワークへ潜入します。第2章では、カルマがネットワークを破壊するウイルスを作るための診断データを収集。ポイズンピルで得た接続ルートを、次の反撃へつなげます。</p>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/x_Ob-rALhZY?rel=0&amp;playsinline=1" title="シーズン03 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/poison-pill.webp" alt="ポイズンピル作戦" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/broken-mirror.webp" alt="ブロークンミラー作戦" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/link-forger.webp" alt="リンクフォージャー" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/virus-injection.webp" alt="ウイルスインジェクション" loading="lazy" decoding="async"></figure></div>
+            </div>
+          </div>
+          <div class="st-epilogue">
+            <h4>SEASON 03 EPILOGUE</h4>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/nyNBpFFpyPI?rel=0&amp;playsinline=1" title="シーズン03 エピローグ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="st-card" id="story-s4">
+        <p class="st-eyebrow">SEASON 04</p>
+        <h3>防御網の突破から、中央指令ノードへ</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">ギルドの防御網がウイルスによる攻撃を阻止。ネットワークハブを探して突破し、中央指令ノードの破壊を目指します。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-related"><span>このシーズンの作戦</span><span class="st-op">ウォールブレーカー作戦</span><span class="st-op">キングキラー作戦</span></div>
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>開幕の状況</h4>
+            <p>シーズン4の導入では、すでに描かれていたデイビッド・メイソンの拘束を背景に、JSOCの反撃が進みます。一方でスペクターツーはギルド内部の協力者を得て攻勢に転じ、カルマが開発を進めていた「ギルド殲滅ウイルス」もいよいよ実戦投入できる段階に。しかしドーンにはまだ最後の切り札が残されています。</p>
+            <h4>「ウォールブレーカー作戦」</h4>
+            <p>アヴァロンに隠されたネットワークハブを捜索し、ハブを発見したらギルドのファイアウォールを突破して司令部ノードへのアクセス権限を獲得。ノードを突破した後は「<span class="term">コマンドキラー</span> グリッチフラクチャー」という新しい隔離戦闘イベントに突入します。シーズン3で仕込んだ「盗んだ技術情報（ジャベリンの成果）」を、ここでついに実戦投入し、ギルドのネットワーク防御そのものを内側から破壊する作戦です。</p>
+            <h4>「キングキラー作戦」</h4>
+            <p>第4章では、ギルドの中央指令ノードを破壊するため、アヴァロン各地で指令データを集めます。第3章でノードを追い詰めた流れを引き継ぎ、その発信源を特定する最終段階へ進みます。</p>
+            <div class="season-summary-box"><strong>作戦のつながり：</strong> ウイルスの進行を妨げる防御を突破する「ウォールブレーカー」から、中央指令ノードの破壊を目指す「キングキラー」へ。</div>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/6oVGm3Cc3bs?rel=0&amp;playsinline=1" title="シーズン04 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/wall-breaker.webp" alt="ウォールブレーカー作戦" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/king-killer.webp" alt="キングキラー作戦" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/command-killer.webp" alt="コマンドキラー" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/main-target.webp" alt="メインターゲット" loading="lazy" decoding="async"></figure></div>
+            </div>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="st-card" id="story-s5">
+        <p class="st-eyebrow">SEASON 05</p>
+        <h3>バーンランとアビリティ強化</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">新任務「バーンラン」とアビリティブーストが登場。装備やアビリティをさらに整え、アヴァロンで新たな挑戦に向かう時期です。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>エンドゲームの新要素</h4>
+            <p>シーズン5では、アヴァロンに新アサインメント「<span class="term">バーンラン（Burn Run）</span>」が追加されました。爆弾を積んだ車で炎に包まれたアーチのコースを制限時間内に走り抜けるタイムアタックで、道中のFear系の敵・オブジェクトを轢くと時間が延長されます。（攻略は<a href="#burn-run" style="color:var(--color-accent-teal-light);">バーンラン</a>を参照）</p>
+            <h4>アビリティ強化</h4>
+            <p>あわせて「<span class="term">エキゾチックアビリティブースト</span>」が導入され、メジャー／マイナーアビリティをクールダウン短縮・追加弾薬・追加ダメージ属性などで強化できるようになりました。主な入手場所はナイトメアゾーンで、ゾーンIVでも低確率で入手できます。</p>
+            <h4>当時のプレイ環境</h4>
+            <p>シーズン5の発表時には、無料開放を同シーズン終了まで継続し、シーズン6開始後はBO7所有者向けに戻す予定が案内されていました。これは当時の告知であり、現在の参加条件を示すものではありません。</p>
+            <div class="season-summary-box"><strong>メモ：</strong> シーズン5のエンドゲーム更新は「新任務（バーンラン）＋アビリティ強化」が中心で、参照したシーズン5の公式発表ではドーン／メイソン／ルークらの新たな物語章は明記されていません。</div>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/kfDcQB6KPME?rel=0&amp;playsinline=1" title="シーズン05 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/burn-run.webp" alt="バーンラン" loading="lazy" decoding="async"></figure></div>
+            </div>
+          </div>
+          </div>
+        </details>
+      </article>
+      <article class="st-card" id="story-s6">
+        <p class="st-eyebrow">SEASON 06</p>
+        <h3>夜に覆われたアヴァロン、禁断の召喚へ</h3>
+        <details class="st-details">
+          <summary><span class="st-overview">「ホーンテッド」の到来により、アヴァロンが夜の世界へ変化。暗闇の中で新たな脅威に挑み、「禁断の召喚」で封印された強敵と対峙します。</span><span class="st-spoiler">ネタバレあり</span><span class="wcat-chevron" aria-hidden="true">▾</span></summary>
+          <div class="st-body">
+          <div class="st-cols">
+            <div class="st-copy">
+            <h4>幕開けの状況</h4>
+            <p>シーズン06では「ホーンテッド」の影響により、アヴァロン全域が夜へと変化します。これまで昼間だったフィールドは暗闇に包まれ、フィアーやギルドの敵、さまざまな脅威が夜陰に紛れてオペレーターを待ち受けます。</p>
+            <p>基本となるアクティビティや任務の流れはそのままに、視界や雰囲気が大きく変化したアヴァロンを探索することになります。</p>
+            <h4>「アヴァロンの夜」</h4>
+            <p>ホーンテッド期間中、エンドゲームのアヴァロン全域が夜へと変化します。暗闇の中でアクティビティや任務を進めながら、フィアーやギルド勢力をはじめとする敵との戦闘に挑みます。</p>
+            <p>専用エリアが追加されるのではなく、通常のエンドゲームそのものが夜のアヴァロンへ変化するのがシーズン06の大きな特徴です。</p>
+            <h4>「禁断の召喚」</h4>
+            <p>新たなワールドイベント「<span class="term">禁断の召喚</span>」では、アヴァロン各地に存在する封印を解き、そこに閉じ込められていた脅威を呼び出します。</p>
+            <p>召喚された強敵を撃破することで報酬を獲得できますが、公式からも援軍を集めて挑むことが推奨されており、複数プレイヤーでの攻略を想定した大規模イベントとなっています。</p>
+            <div class="season-summary-box"><strong>シーズン06のポイント：</strong> アヴァロン全体が夜へ変化。その暗闇の中で、新ワールドイベント「禁断の召喚」に挑む。</div>
+            </div>
+            <div class="st-media"><div class="st-video"><iframe src="https://www.youtube-nocookie.com/embed/jWcjHH5g6IA?rel=0&amp;playsinline=1" title="シーズン06 公式映像" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <div class="st-gallery"><figure><img src="assets/img/story/summoning-seal.webp" alt="召喚の封印" loading="lazy" decoding="async"></figure><figure><img src="assets/img/story/greylorm.webp" alt="グレイローム" loading="lazy" decoding="async"></figure></div>
+            </div>
+          </div>
+          </div>
+        </details>
+      </article>
     </div>
 
     <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
@@ -3262,11 +3643,15 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
     for (var i = 0; i < names.length; i++) {
       var el = names[i];
       el.style.transform = 'none';
+      el.style.marginLeft = el.style.marginRight = '';
       var avail = el.parentElement.clientWidth - 20; /* カード左右padding */
       var w = el.scrollWidth;
       if (w > avail + 0.5) {
         var s = Math.max(avail / w, 0.6); /* 圧縮しすぎ防止の下限 */
         el.style.transform = 'scaleX(' + s.toFixed(3) + ')';
+        /* はみ出した分を左右に均等に振り分けて中央にそろえる（12/05） */
+        var m = ((avail - w) / 2).toFixed(2) + 'px';
+        el.style.marginLeft = el.style.marginRight = m;
       }
     }
   }
@@ -3418,6 +3803,147 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
   btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
   inner.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('click', function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+})();
+</script>
+
+<div class="enemy-modal" id="eqModal" hidden>
+  <div class="enemy-modal-backdrop" data-close></div>
+  <div class="enemy-modal-box eq-modal-box" role="dialog" aria-modal="true" aria-labelledby="eqModalTitle">
+    <button type="button" class="enemy-modal-close" data-close aria-label="閉じる">×</button>
+    <video class="eq-modal-video" id="eqModalVideo" controls muted playsinline preload="none" aria-label="装備の使用動画"></video>
+    <div class="eq-modal-head"><h3 class="enemy-modal-title" id="eqModalTitle"></h3><p class="eq-modal-desc" id="eqModalDesc"></p></div>
+  </div>
+</div>
+
+<script>
+/* 装備カード：クリックで詳細＋動画（音なし自動再生） */
+(function () {
+  var modal = document.getElementById('eqModal');
+  if (!modal) return;
+  var v = document.getElementById('eqModalVideo');
+  var t = document.getElementById('eqModalTitle');
+  var d = document.getElementById('eqModalDesc');
+  var lastFocus = null;
+  function openModal(card) {
+    t.textContent = card.querySelector('.op-name').textContent;
+    d.textContent = card.querySelector('.eq-desc').textContent;
+    v.muted = true;
+    v.src = card.dataset.video;
+    lastFocus = card;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    modal.querySelector('.enemy-modal-close').focus();
+  }
+  function closeModal() {
+    v.pause(); v.removeAttribute('src'); v.load();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  var cards = document.querySelectorAll('.eq-card');
+  for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function () { openModal(this); });
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+})();
+</script>
+
+<div class="enemy-modal" id="ksModal" hidden>
+  <div class="enemy-modal-backdrop" data-close></div>
+  <div class="enemy-modal-box eq-modal-box ks-modal-box" role="dialog" aria-modal="true" aria-label="キルストリークの動画">
+    <button type="button" class="enemy-modal-close" data-close aria-label="閉じる">×</button>
+    <video class="eq-modal-video" id="ksModalVideo" controls muted playsinline preload="none" aria-label="キルストリークの使用動画"></video>
+  </div>
+</div>
+
+<script>
+/* キルストリークカード：クリックで動画（音なし自動再生） */
+(function () {
+  var modal = document.getElementById('ksModal');
+  if (!modal) return;
+  var box = modal.querySelector('.ks-modal-box');
+  var v = document.getElementById('ksModalVideo');
+  var lastFocus = null;
+  function openModal(card) {
+    var name = card.querySelector('img').alt;
+    box.setAttribute('aria-label', name + 'の動画');
+    v.muted = true;
+    v.src = card.dataset.video;
+    lastFocus = card;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    modal.querySelector('.enemy-modal-close').focus();
+  }
+  function closeModal() {
+    v.pause(); v.removeAttribute('src'); v.load();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  var cards = document.querySelectorAll('.ks-card');
+  for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function () { openModal(this); });
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+})();
+</script>
+
+<div class="enemy-modal" id="gdModal" hidden>
+  <div class="enemy-modal-backdrop" data-close></div>
+  <div class="enemy-modal-box eq-modal-box" role="dialog" aria-modal="true" aria-labelledby="gdModalTitle">
+    <button type="button" class="enemy-modal-close" data-close aria-label="閉じる">×</button>
+    <div class="gd-modal-video" id="gdModalVideo"></div>
+    <div class="eq-modal-head"><h3 class="enemy-modal-title" id="gdModalTitle"></h3></div>
+    <div class="enemy-modal-body gd-modal-detail" id="gdModalDetail" hidden></div>
+  </div>
+</div>
+
+<script>
+/* ミッション概要のカード：クリックで詳細＋YouTube動画（音なし自動再生） */
+(function () {
+  var modal = document.getElementById('gdModal');
+  if (!modal) return;
+  var box = document.getElementById('gdModalVideo');
+  var t = document.getElementById('gdModalTitle');
+  var d = document.getElementById('gdModalDetail');
+  var lastFocus = null;
+  function openModal(card) {
+    t.textContent = card.dataset.name;
+    var det = card.querySelector('.gd-detail');
+    if (det) { d.innerHTML = det.innerHTML; d.hidden = false; } else { d.innerHTML = ''; d.hidden = true; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(card.dataset.yt) + '?autoplay=1&mute=1&playsinline=1&rel=0';
+    f.title = card.dataset.name + 'の動画';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.innerHTML = ''; box.appendChild(f);
+    lastFocus = card;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.enemy-modal-close').focus();
+  }
+  function closeModal() {
+    box.innerHTML = '';
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  var cards = document.querySelectorAll('.gd-card');
+  for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function () { openModal(this); });
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  /* 目次から開閉式ブロックへ飛んだときは自動で開く */
+  function openTarget(id) {
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTarget(decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  window.addEventListener('hashchange', function () { openTarget(decodeURIComponent(location.hash.slice(1))); });
+  openTarget(decodeURIComponent(location.hash.slice(1)));
 })();
 </script>
 </body>
