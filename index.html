@@ -1336,6 +1336,22 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
   .opd-head{ margin-right:0; }
 }
 </style>
+<style id="util-icon-corner">
+/* ユーティリティボーナス：アイコンを枠の左上に乗せる（このstyleブロックを消せば元に戻る） */
+.util-groups{ gap:52px 28px; margin-top:44px; }
+.util-card{ position:relative; padding-top:10px; }
+.util-card-head{ position:absolute; top:-32px; left:-21px; width:83px; height:83px; padding:0; margin:0; border:none; z-index:2; pointer-events:none; }
+.util-card-head img{ width:83px; height:83px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+.util-table tr:first-child td{ height:54px; }
+.util-table tr:first-child .util-bname{ padding-left:50px; }
+@media (max-width:720px){
+  .util-groups{ gap:46px; margin-top:36px; }
+  .util-card-head{ top:-24px; left:-6px; width:64px; height:64px; }
+  .util-card-head img{ width:64px; height:64px; }
+  .util-table tr:first-child td{ height:auto; }
+  .util-table tr:first-child .util-bname{ padding-left:40px; min-height:36px; }
+}
+</style>
 </head>
 <body>
 
