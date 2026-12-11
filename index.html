@@ -562,7 +562,6 @@
   .enemy-modal-close:hover { color: var(--color-text); }
 
   /* 武器カード */
-  .weapon-ph { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 44px; background: #0d0a18; border-radius: 6px; }
   .wp-lbl { font-family: var(--font-heading-jp); font-weight: 700; font-size: 14px; margin: 4px 0 6px; color: var(--color-accent-teal-light); }
   .wp-lbl.box { color: #c9a6e6; margin-top: 14px; }
   .wp-bonus { margin: 0; padding-left: 1.2em; text-align: left; }
@@ -571,7 +570,7 @@
   .tr-unk { font-size: 12px; color: var(--color-text-muted); }
   .round-card img { object-fit: contain; background: #0d0a18; padding: 14%; }
   .round-grid { grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 560px) { .round-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .round-grid { grid-template-columns: repeat(2, 1fr); } }
   .map-wrap { max-width: 740px; margin: 4px auto 12px; }
   .map-wrap svg { width: 100%; height: auto; display: block; }
 
@@ -642,20 +641,6 @@
     height: 24px;
     background: rgba(255,255,255,0.35);
     border: 1px solid rgba(255,255,255,0.25);
-  }
-  .board-title .bt-main {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 24px;
-    letter-spacing: 1px;
-    color: #191424;
-  }
-  .board-title .bt-sub {
-    display: block;
-    font-family: var(--font-heading-jp);
-    font-size: 12px;
-    color: #5a5240;
-    margin-top: 2px;
   }
 
   .board-legend {
@@ -800,8 +785,7 @@
   .wframe{aspect-ratio:452/360;background:url(assets/weapons/frames/frame.webp) center/100% 100% no-repeat;padding:9% 10% 7%;display:flex;flex-direction:column;box-sizing:border-box;}
   .wframe .wimg-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;}
   .wframe .wimg-wrap img{max-width:100%;max-height:100%;object-fit:contain;}
-  .wframe .wph{font-size:40px;opacity:.5;}
-  .wframe .wname{margin-top:6px;padding-top:6px;border-top:1px solid rgba(150,140,180,.4);text-align:center;color:var(--color-text);font-weight:700;font-size:clamp(14px,2.3vw,19px);line-height:1.2;}
+  .wframe .wname{margin-top:6px;padding-top:6px;border-top:1px solid rgba(150,140,180,.4);text-align:center;color:var(--color-text);font-weight:700;font-size:18px;line-height:1.2;}
   .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .wnote{margin:6px 0 0;font-size:12px;color:var(--color-text-muted);}
   .wchip{background:#2a2240;border:1px solid #4a4068;color:#f0eef8;font-size:12px;line-height:1.4;border-radius:10px;padding:3px 9px;}
@@ -1085,7 +1069,6 @@
     margin-bottom: 4px;
   }
   .util-card-head img { width: 118px; height: 118px; object-fit: contain; }
-  .util-card-head .u-emoji { font-size: 68px; line-height: 1; }
   .util-table { width: 100%; border-collapse: collapse; }
   .util-table td { padding: 11px 4px; vertical-align: top; border-bottom: 1px solid var(--color-border); }
   .ne-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
@@ -1100,7 +1083,7 @@
   .util-bname .en { display: block; font-size: 12px; color: var(--color-text-muted); }
   .util-bdesc { font-size: 14px; color: var(--color-text); line-height: 1.6; }
   .util-bdesc em { color: var(--color-text-muted); font-size: 12px; font-style: italic; }
-  @media (max-width: 380px) { .util-bname { width: 42%; } }
+  @media (max-width: 400px) { .util-bname { width: 42%; } }
 </style>
 
 <style>
@@ -1211,7 +1194,7 @@ tr:nth-child(even) td{ background:rgba(255,255,255,.035); }
 nav.toc a::before{ background:linear-gradient(150deg, var(--color-accent), #b5371c) !important; }
 nav.toc li:hover{ border-color:var(--hud) !important; }
 header.page-header{ border-bottom:1px solid var(--hud); }
-header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTABLISHED"; position:absolute; left:14px; top:10px; font-family:var(--font-display); letter-spacing:2px; font-size:12px; color:var(--hud); opacity:.75; }
+header.page-header::after{ content:"JSOC TACTICAL TERMINAL"; position:absolute; left:14px; top:10px; font-family:var(--font-display); letter-spacing:2px; font-size:12px; color:var(--hud); opacity:.75; }
 /* スマホ：上部の端末表示がロゴに重ならないよう、ヘッダー上に余白を確保（12/11） */
 @media (max-width:600px){ header.page-header{ padding-top:30px; } header.page-header::after{ left:12px; right:12px; top:9px; letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; } }
 .fab-top{ background:linear-gradient(150deg, var(--hud), #b0b0b0); box-shadow:0 4px 14px rgba(0,0,0,.5); }
@@ -1242,7 +1225,6 @@ header.page-header::after{ content:"JSOC TACTICAL TERMINAL // SECURE LINK: ESTAB
 
 /* ==== アイコン（絵文字置換）==== */
 .ic-inline{ width:1em; height:1em; vertical-align:-0.12em; margin-right:5px; color:var(--color-accent-teal-light); }
-.weapon-ph .ph-ic{ width:46px; height:46px; color:var(--hud); opacity:.9; }
 .leg-dot{ display:inline-block; width:11px; height:11px; border-radius:50%; background:var(--color-accent); border:2px solid #fff; vertical-align:-1px; margin-right:5px; }
 </style>
 
@@ -1332,7 +1314,7 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
 .opd-en{ font-size:12px; color:var(--color-text-muted); letter-spacing:.3px; margin-top:2px; }
 .opd-alias{ display:inline-block; margin:8px 0 12px; font-size:12px; font-weight:700; letter-spacing:.6px; color:var(--hud); border:1px solid var(--hud); border-radius:3px; padding:2px 8px; }
 .opd-body p{ margin:0 0 10px; font-size:14px; line-height:1.75; }
-@media (max-width:640px){
+@media (max-width:720px){
   .opd-wrap{ grid-template-columns:1fr; gap:10px; }
   .opd-full{ max-height:46vh; width:auto; }
   .opd-head{ margin-right:0; }
@@ -1381,6 +1363,28 @@ section:nth-of-type(even){ background:rgba(255,255,255,.06); box-shadow:0 0 0 10
 section h2{ line-height:1.3; }
 @media (min-width:601px){ section h2{ font-size:28px; } }
 </style>
+<style id="cleanup-20261211">
+/* 12/11 整理：画面幅の切り替え点は 400 / 600(601) / 720 / 820px が基本。例外＝マップのピン名のみ 560px（文字サイズを変えないため） */
+/* ヒーロー説明文：スマホだけ「もとづく」の後で改行 */
+.hero-br{ display:none; }
+@media (max-width:600px){ .hero-br{ display:inline; } }
+/* 武器カード名：PC 18px → 720px以下 16px → 600px以下 14px（旧 clamp(14px,2.3vw,19px)） */
+@media (max-width:720px){ .wframe .wname{ font-size:16px; } }
+@media (max-width:600px){ .wframe .wname{ font-size:14px; } }
+/* 左目次（PC）：文字14px・行間を広げ、カテゴリの間に線 */
+@media (min-width:601px){
+  .topnav a{ font-size:14px; padding:6px 12px; line-height:1.4; }
+  .topnav .tn-group{ font-size:12px; margin:12px 0 4px; padding:8px 6px 0; border-top:1px solid rgba(255,255,255,.15); }
+}
+</style>
+<style id="gpin-side">
+/* リンクフォージャー：地図が狭いとき（幅800px以下）は文字をピンの右横に出す。ルートクラッシャーのピンを隠さないため（12/11） */
+.map-frame{ container-type:inline-size; }
+@container (max-width:800px){
+  .gpin--side{ flex-direction:row-reverse; transform:translate(-6.5px,-50%); }
+  .gpin--side .gpin-stem{ width:5px; height:2px; }
+}
+</style>
 </head>
 <body>
 
@@ -1416,7 +1420,7 @@ section h2{ line-height:1.3; }
 
 <header class="page-header" id="top">
   <h1 class="hero-h1"><img src="assets/img/top_title.gif?v=20260804" alt="Call of Duty Black Ops 7 Endgame 日本語攻略メモ　日本語の攻略情報が少ないため、実機検証と海外情報をもとにまとめている非公式メモです（随時更新）" class="hero-image"></h1>
-  <p style="text-align:center;color:var(--hud);font-size:14px;letter-spacing:.5px;margin:10px auto 0;max-width:720px;padding:0 12px;">BO7エンドゲームの実機検証にもとづく日本語攻略メモ（非公式・随時更新）</p>
+  <p style="text-align:center;color:var(--hud);font-size:14px;letter-spacing:.5px;margin:10px auto 0;max-width:720px;padding:0 12px;">BO7エンドゲームの実機検証にもとづく<br class="hero-br">日本語攻略メモ（非公式・随時更新）</p>
 </header>
 
 <div class="container">
@@ -1969,7 +1973,7 @@ section h2{ line-height:1.3; }
         <div class="gpin-stem"></div>
         <div class="gpin-mark"></div>
       </div>
-      <div class="gpin" style="left:63.11%;top:86.85%;">
+      <div class="gpin gpin--side" style="left:63.11%;top:86.85%;">
         <div class="gpin-label">リンクフォージャー<span>Link Forger</span></div>
         <div class="gpin-stem"></div>
         <div class="gpin-mark"></div>
@@ -2043,7 +2047,7 @@ section h2{ line-height:1.3; }
     <div style="border:1px solid rgba(255,255,255,.5);padding:6px;background:#0d0a18;border-radius:8px;max-width:780px;margin:8px auto 6px;">
       <img src="assets/img/avalon_grid_map.webp" alt="アヴァロン島 座標グリッドマップ（横A〜J・縦0〜9）" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px;">
     </div>
-    <p style="text-align:center;margin:4px 0 12px;">見方：横が<strong style="color:var(--hud)">A〜J</strong>（左→右）、縦が<strong style="color:var(--hud)">0〜9</strong>（上→下）。例：<strong style="color:var(--color-accent);font-size:1.05em;">G9</strong> ＝ 左から<strong>G列（7番目）</strong>×上から<strong>9行目</strong>のマス。各マスに座標が振ってあるので、言われた座標をそのまま地図上で探せます。</p>
+    <p style="text-align:center;margin:4px 0 12px;">見方：横が<strong style="color:var(--hud)">A〜J</strong>（左→右）、縦が<strong style="color:var(--hud)">0〜9</strong>（上→下）。例：<strong style="color:var(--color-accent);font-size:16px;">G9</strong> ＝ 左から<strong>G列（7番目）</strong>×上から<strong>9行目</strong>のマス。各マスに座標が振ってあるので、言われた座標をそのまま地図上で探せます。</p>
     <div class="note">※この座標マップは管理人の<strong>自作</strong>です。列＝A〜J・行＝0〜9はプレイヤー間で使われる区分に合わせています。</div>
 
     <h3>プレイ中のチャット操作（Xbox）</h3>
