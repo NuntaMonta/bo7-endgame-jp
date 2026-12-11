@@ -552,7 +552,7 @@
   .enemy-modal[hidden] { display: none; }
   .enemy-modal-backdrop { position: absolute; inset: 0; background: rgba(8,6,18,0.78); }
   .enemy-modal-box { position: relative; max-width: 460px; width: 100%; max-height: 88vh; overflow-y: auto; background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px; padding: 22px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-  .enemy-modal-img { width: 190px; height: 190px; object-fit: contain; display: block; margin: 0 auto 12px; border-radius: 8px; background: #0d0a18; }
+  .enemy-modal-img { width: 190px; height: 190px; object-fit: contain; display: block; margin: 0 auto 12px; border-radius: 8px; } /* 12/11 背景色を削除 */
   .enemy-modal-title { font-family: var(--font-heading-jp); font-size: 22px; text-align: center; margin: 0 0 2px; }
   .enemy-modal-en { text-align: center; font-size: 12px; color: var(--color-text-muted); margin: 0 0 14px; letter-spacing: .3px; }
   .enemy-modal-body p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
@@ -1084,6 +1084,7 @@
   .util-bdesc { font-size: 14px; color: var(--color-text); line-height: 1.6; }
   .util-bdesc em { color: var(--color-text-muted); font-size: 12px; font-style: italic; }
   @media (max-width: 400px) { .util-bname { width: 42%; } }
+  @media (max-width: 600px) { .util-table td.util-bname { width: auto; } } /* 12/11 スマホで名前が途中改行されるのを修正 */
 </style>
 
 <style>
@@ -1384,6 +1385,11 @@ section h2{ line-height:1.3; }
   .gpin--side{ flex-direction:row-reverse; transform:translate(-6.5px,-50%); }
   .gpin--side .gpin-stem{ width:5px; height:2px; }
 }
+</style>
+<style id="aff-oneline">
+/* 属性一致：スマホではボーナス名（英語／日本語）を1行に（12/11） */
+.aff-sep{ display:none; }
+@media (max-width:600px){ #affinity-bonus .aff-br{ display:none; } #affinity-bonus .aff-sep{ display:inline; } }
 </style>
 </head>
 <body>
@@ -2083,6 +2089,7 @@ section h2{ line-height:1.3; }
       @media (max-width: 600px){
         #ability-boosts td.ab-name{
           white-space: normal;
+          width: auto; /* 12/11 スマホで名前が縦1文字ずつになるのを修正 */
           border-right: none;
           border-bottom: 1px solid rgba(255,255,255,.35);
         }
@@ -2901,23 +2908,23 @@ section h2{ line-height:1.3; }
           <tr><th>属性</th><th>ボーナス名（英語／日本語）</th><th>効果</th></tr>
         </thead>
         <tbody>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/frost.png" alt="凍結弾アイコン">凍結弾</span></td><td data-label="ボーナス名">Flash Freeze<br>（未確認）</td><td data-label="効果">凍結弾が複数の敵に同時発動することがある（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/frost.png" alt="凍結弾アイコン">凍結弾</span></td><td data-label="ボーナス名">Ice Cloud<br>氷雲</td><td data-label="効果">凍結した敵をキルすると、敵の動きを鈍らせる雲が残ることがある</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/graviton.png" alt="重力子弾アイコン">重力子弾</span></td><td data-label="ボーナス名">Black Hole<br>ブラックホール</td><td data-label="効果">重力子弾がブラックホールを作り出して敵を吸い込んだ後、近くの生存者達をテレポートさせる</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/graviton.png" alt="重力子弾アイコン">重力子弾</span></td><td data-label="ボーナス名">Warp<br>（未確認）</td><td data-label="効果">ワープした敵がダメージを与え、周囲の敵を巻き込む（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/incendiary.png" alt="熱子弾アイコン">熱子弾</span></td><td data-label="ボーナス名">Firebomb<br>（未確認）</td><td data-label="効果">燃焼中の敵を倒すと爆発する（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/incendiary.png" alt="熱子弾アイコン">熱子弾</span></td><td data-label="ボーナス名">Petrol<br>（未確認）</td><td data-label="効果">熱子弾が地面に炎だまりを残す（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/mortar.png" alt="花閃弾アイコン">花閃弾</span></td><td data-label="ボーナス名">Fire Wheel<br>（未確認）</td><td data-label="効果">敵の周囲を回転する火の輪を2つ生成する（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/mortar.png" alt="花閃弾アイコン">花閃弾</span></td><td data-label="ボーナス名">Starburst<br>スターバースト</td><td data-label="効果">花閃弾が爆発し、敵にフレアを放つ</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/neuro-disruption.png" alt="崩脳弾アイコン">崩脳弾</span></td><td data-label="ボーナス名">Mass Disruption<br>大規模妨害</td><td data-label="効果">味方になっている敵が一定確率で他の敵を味方につける</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/neuro-disruption.png" alt="崩脳弾アイコン">崩脳弾</span></td><td data-label="ボーナス名">Neural Attraction<br>神経の引力</td><td data-label="効果">味方になっている敵が他の敵の注意を一時的にそらす</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/photon.png" alt="光子弾アイコン">光子弾</span></td><td data-label="ボーナス名">Blessing<br>（未確認）</td><td data-label="効果">ヒールグリフに一時的なボーナス体力が付くことがある（未確認）</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/photon.png" alt="光子弾アイコン">光子弾</span></td><td data-label="ボーナス名">Dual Action<br>デュアルアクション</td><td data-label="効果">ヒールグリフ消費で体力自動回復が一時的に向上</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shock.png" alt="電子弾アイコン">電子弾</span></td><td data-label="ボーナス名">Chain Lightning<br>チェーンライトニング</td><td data-label="効果">スタン効果を周囲の敵に拡散する</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shock.png" alt="電子弾アイコン">電子弾</span></td><td data-label="ボーナス名">Lightning Strike<br>ライトニングストライク</td><td data-label="効果">上空から雷が落ち、敵をスタンさせる</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shrapnel.png" alt="榴散弾アイコン">榴散弾</span></td><td data-label="ボーナス名">Blast Chain<br>ブラストチェイン</td><td data-label="効果">アーマーを破壊する爆発が発生すると、追加の爆発が3回連続で発生</td></tr>
-          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shrapnel.png" alt="榴散弾アイコン">榴散弾</span></td><td data-label="ボーナス名">Blast Shield<br>（未確認）</td><td data-label="効果">榴散弾が複数の敵に命中すると、被ダメージが軽減される（未確認）</td></tr>
-          <tr><td data-label="属性">全属性共通</td><td data-label="ボーナス名">Big Game<br>ビッグゲーム</td><td data-label="効果">対応する属性の効果がエリートエネミーにも発動するようになる（属性ごとに個別のBig Gameが存在）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/frost.png" alt="凍結弾アイコン">凍結弾</span></td><td data-label="ボーナス名">Flash Freeze<br class="aff-br">（未確認）</td><td data-label="効果">凍結弾が複数の敵に同時発動することがある（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/frost.png" alt="凍結弾アイコン">凍結弾</span></td><td data-label="ボーナス名">Ice Cloud<br class="aff-br"><span class="aff-sep">／</span>氷雲</td><td data-label="効果">凍結した敵をキルすると、敵の動きを鈍らせる雲が残ることがある</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/graviton.png" alt="重力子弾アイコン">重力子弾</span></td><td data-label="ボーナス名">Black Hole<br class="aff-br"><span class="aff-sep">／</span>ブラックホール</td><td data-label="効果">重力子弾がブラックホールを作り出して敵を吸い込んだ後、近くの生存者達をテレポートさせる</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/graviton.png" alt="重力子弾アイコン">重力子弾</span></td><td data-label="ボーナス名">Warp<br class="aff-br">（未確認）</td><td data-label="効果">ワープした敵がダメージを与え、周囲の敵を巻き込む（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/incendiary.png" alt="熱子弾アイコン">熱子弾</span></td><td data-label="ボーナス名">Firebomb<br class="aff-br">（未確認）</td><td data-label="効果">燃焼中の敵を倒すと爆発する（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/incendiary.png" alt="熱子弾アイコン">熱子弾</span></td><td data-label="ボーナス名">Petrol<br class="aff-br">（未確認）</td><td data-label="効果">熱子弾が地面に炎だまりを残す（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/mortar.png" alt="花閃弾アイコン">花閃弾</span></td><td data-label="ボーナス名">Fire Wheel<br class="aff-br">（未確認）</td><td data-label="効果">敵の周囲を回転する火の輪を2つ生成する（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/mortar.png" alt="花閃弾アイコン">花閃弾</span></td><td data-label="ボーナス名">Starburst<br class="aff-br"><span class="aff-sep">／</span>スターバースト</td><td data-label="効果">花閃弾が爆発し、敵にフレアを放つ</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/neuro-disruption.png" alt="崩脳弾アイコン">崩脳弾</span></td><td data-label="ボーナス名">Mass Disruption<br class="aff-br"><span class="aff-sep">／</span>大規模妨害</td><td data-label="効果">味方になっている敵が一定確率で他の敵を味方につける</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/neuro-disruption.png" alt="崩脳弾アイコン">崩脳弾</span></td><td data-label="ボーナス名">Neural Attraction<br class="aff-br"><span class="aff-sep">／</span>神経の引力</td><td data-label="効果">味方になっている敵が他の敵の注意を一時的にそらす</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/photon.png" alt="光子弾アイコン">光子弾</span></td><td data-label="ボーナス名">Blessing<br class="aff-br">（未確認）</td><td data-label="効果">ヒールグリフに一時的なボーナス体力が付くことがある（未確認）</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/photon.png" alt="光子弾アイコン">光子弾</span></td><td data-label="ボーナス名">Dual Action<br class="aff-br"><span class="aff-sep">／</span>デュアルアクション</td><td data-label="効果">ヒールグリフ消費で体力自動回復が一時的に向上</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shock.png" alt="電子弾アイコン">電子弾</span></td><td data-label="ボーナス名">Chain Lightning<br class="aff-br"><span class="aff-sep">／</span>チェーンライトニング</td><td data-label="効果">スタン効果を周囲の敵に拡散する</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shock.png" alt="電子弾アイコン">電子弾</span></td><td data-label="ボーナス名">Lightning Strike<br class="aff-br"><span class="aff-sep">／</span>ライトニングストライク</td><td data-label="効果">上空から雷が落ち、敵をスタンさせる</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shrapnel.png" alt="榴散弾アイコン">榴散弾</span></td><td data-label="ボーナス名">Blast Chain<br class="aff-br"><span class="aff-sep">／</span>ブラストチェイン</td><td data-label="効果">アーマーを破壊する爆発が発生すると、追加の爆発が3回連続で発生</td></tr>
+          <tr><td data-label="属性"><span class="attr"><img src="assets/icons/shrapnel.png" alt="榴散弾アイコン">榴散弾</span></td><td data-label="ボーナス名">Blast Shield<br class="aff-br">（未確認）</td><td data-label="効果">榴散弾が複数の敵に命中すると、被ダメージが軽減される（未確認）</td></tr>
+          <tr><td data-label="属性">全属性共通</td><td data-label="ボーナス名">Big Game<br class="aff-br"><span class="aff-sep">／</span>ビッグゲーム</td><td data-label="効果">対応する属性の効果がエリートエネミーにも発動するようになる（属性ごとに個別のBig Gameが存在）</td></tr>
         </tbody>
       </table>
     </div>
