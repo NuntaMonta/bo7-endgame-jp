@@ -568,7 +568,7 @@
   .wp-bonus li { font-size: 14px; line-height: 1.7; }
   .box-tag { display: inline-block; font-size: 12px; background: rgba(112,48,160,0.25); color: #c9a6e6; border: 1px solid #7030a0; border-radius: 10px; padding: 1px 7px; margin-left: 4px; }
   .tr-unk { font-size: 12px; color: var(--color-text-muted); }
-  .round-card img { object-fit: contain; background: #0d0a18; padding: 14%; }
+  .round-card img { object-fit: contain; padding: 14%; } /* 12/11 背景色を削除 */
   .round-grid { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 600px) { .round-grid { grid-template-columns: repeat(2, 1fr); } }
   .map-wrap { max-width: 740px; margin: 4px auto 12px; }
@@ -1396,7 +1396,8 @@ section h2{ line-height:1.3; }
 
 <style>
 /* ===== 装備（リーサル・タクティカル） ===== */
-.eq-card img{ object-fit:contain; background:#0b0b0b; padding:6px; box-sizing:border-box; }
+.eq-card img{ object-fit:contain; padding:6px; box-sizing:border-box; } /* 12/11 背景色を削除 */
+.eq-card img[src$="point-turret.webp"]{ object-position:33% 50%; } /* 12/11 ポイントターレットは重心が右寄りなので少し左へ */
 .eq-modal-box{ max-width:760px !important; padding:22px 20px 20px !important; }
 .eq-modal-video{ display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; margin:0 0 14px; }
 .eq-modal-head{ display:block; margin:0; text-align:center; }
