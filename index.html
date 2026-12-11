@@ -1374,6 +1374,9 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
   .quickstart .wcat-ttl::after{ content:"▾"; display:inline-block; margin-left:8px; color:var(--color-text-muted); transition:transform .2s ease; }
   .quickstart details.wcat[open] .wcat-ttl::after{ transform:rotate(180deg); }
 }
+/* セクション背景：1つおきに横いっぱいの薄い帯（白6%）で区切る（12/11） */
+section{ margin-bottom:0 !important; padding:36px 0 28px; }
+section:nth-of-type(even){ background:rgba(255,255,255,.06); box-shadow:0 0 0 100vmax rgba(255,255,255,.06); clip-path:inset(0 -100vmax); }
 </style>
 </head>
 <body>
@@ -1404,7 +1407,7 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
 /* ミッション概要：文章の行間を詰める（12/05） */
 #missions p, #missions li, #missions td, #missions th, #missions .note{ line-height:1.5 !important; }
 </style>
-<nav class="topnav" aria-label="セクションナビ"><button type="button" class="tn-toggle" aria-expanded="false" aria-controls="tnInner" aria-label="メニュー"><span aria-hidden="true">☰</span> <span class="tn-toggle-label">メニュー</span></button><div class="tn-inner" id="tnInner"><span class="tn-brand"><span class="tt1">CALL of DUTY</span><span class="tt2">BLACK OPS7</span><span class="tt3">日本語攻略メモ</span></span><a href="#top" data-sec="top">ホーム</a><a href="#glossary" data-sec="glossary">用語</a><span class="tn-group">攻略</span><a href="#missions" data-sec="missions">ミッション</a><a href="#glitch-fracture" data-sec="glitch-fracture">グリッチ</a><a href="#avalon-map" data-sec="avalon-map">マップ</a><a href="#game-rules" data-sec="game-rules">ルール</a><a href="#comms-coords" data-sec="comms-coords" style="color:var(--hud);font-weight:700;">チャット＆座標</a><a href="#burn-run" data-sec="burn-run" style="color:var(--color-accent);font-weight:700;">バーンラン</a><a href="#ability-boosts" data-sec="ability-boosts" style="color:var(--color-accent);font-weight:700;">ブースト一覧</a><span class="tn-group">武器・スキル</span><a href="#exotic-acquire" data-sec="exotic-acquire">入手方法</a><a href="#exotic-effects" data-sec="exotic-effects">エキゾ効果</a><a href="#weapon-traits" data-sec="weapon-traits">武器早見</a><a href="#utility-bonus" data-sec="utility-bonus">汎用ボーナス</a><a href="#affinity-bonus" data-sec="affinity-bonus">属性一致</a><a href="#named-exotics" data-sec="named-exotics">名前付き</a><a href="#equipment" data-sec="equipment">装備</a><a href="#killstreak" data-sec="killstreak">キルストリーク</a><span class="tn-group">データ</span><a href="#operators" data-sec="operators">オペレーター</a><a href="#enemies" data-sec="enemies">敵ボス</a><a href="#story-timeline" data-sec="story-timeline">物語をたどる</a><a href="#todo" data-sec="todo">検証タスク</a></div></nav>
+<nav class="topnav" aria-label="セクションナビ"><button type="button" class="tn-toggle" aria-expanded="false" aria-controls="tnInner" aria-label="メニュー"><span aria-hidden="true">☰</span> <span class="tn-toggle-label">メニュー</span></button><div class="tn-inner" id="tnInner"><span class="tn-brand"><span class="tt1">CALL of DUTY</span><span class="tt2">BLACK OPS7</span><span class="tt3">日本語攻略メモ</span></span><a href="#top" data-sec="top">ホーム</a><a href="#glossary" data-sec="glossary">用語</a><span class="tn-group">攻略</span><a href="#missions" data-sec="missions">ミッション</a><a href="#glitch-fracture" data-sec="glitch-fracture">グリッチ</a><a href="#burn-run" data-sec="burn-run" style="color:var(--color-accent);font-weight:700;">バーンラン</a><a href="#avalon-map" data-sec="avalon-map">マップ</a><a href="#game-rules" data-sec="game-rules">ルール</a><a href="#comms-coords" data-sec="comms-coords" style="color:var(--hud);font-weight:700;">チャット＆座標</a><a href="#ability-boosts" data-sec="ability-boosts" style="color:var(--color-accent);font-weight:700;">ブースト一覧</a><span class="tn-group">武器・スキル</span><a href="#exotic-acquire" data-sec="exotic-acquire">入手方法</a><a href="#exotic-effects" data-sec="exotic-effects">エキゾ効果</a><a href="#weapon-traits" data-sec="weapon-traits">武器早見</a><a href="#utility-bonus" data-sec="utility-bonus">汎用ボーナス</a><a href="#affinity-bonus" data-sec="affinity-bonus">属性一致</a><a href="#named-exotics" data-sec="named-exotics">名前付き</a><a href="#equipment" data-sec="equipment">装備</a><a href="#killstreak" data-sec="killstreak">キルストリーク</a><span class="tn-group">データ</span><a href="#operators" data-sec="operators">オペレーター</a><a href="#enemies" data-sec="enemies">敵ボス</a><a href="#story-timeline" data-sec="story-timeline">物語をたどる</a><a href="#todo" data-sec="todo">検証タスク</a></div></nav>
 <div class="scanbeam" aria-hidden="true"></div>
 
 
@@ -1472,10 +1475,10 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
         <a class="toc-chip" href="#glossary">用語集</a>
         <a class="toc-chip" href="#missions">ミッション概要</a>
         <a class="toc-chip" href="#glitch-fracture">グリッチ攻略</a>
+        <a class="toc-chip" href="#burn-run">バーンラン攻略</a>
         <a class="toc-chip" href="#gs-reward">ギルドストライク報酬の立ち回り</a>
         <a class="toc-chip" href="#avalon-map">アヴァロン マップ</a>
         <a class="toc-chip" href="#game-rules">ゲームルール・仕様メモ</a>
-        <a class="toc-chip" href="#burn-run">バーンラン攻略</a>
         <a class="toc-chip" href="#ability-boosts">エキゾチックアビリティブースト一覧</a>
       </div>
     </div>
@@ -1742,6 +1745,50 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
     </div>
       </div>
     </details>
+
+    <div class="season-list" id="burn-run" style="margin:24px 0;">
+    <details class="season featured">
+      <summary>
+        <span class="season-ttl">バーンラン攻略<span class="season-sub">　出現場所・手順・コツ・報酬</span></span>
+        <span class="season-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="season-body">
+        <p class="lead">バーンランは、爆弾を積んだ車で炎のアーチのコースを制限時間内に走破するミッション。戦闘ではなく<strong>“レース”として走る</strong>のがクリアのコツです。</p>
+        <p><span class="term">出現場所</span>は3か所（<strong>ハイタウン</strong>・<strong>ロータウン</strong>・<strong>旧武器庫</strong>）。ハイタウンの短めのコースが練習向きです。</p>
+        <ol style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
+          <li style="margin-bottom:6px;">ミッション場所にある車両にインタラクトして乗り込む</li>
+          <li style="margin-bottom:6px;">矢印のルート指示に従ってゴールを目指す</li>
+        </ol>
+
+        <p style="margin:20px 0 8px;"><span class="term">時間・耐久の管理（拾う・轢く）</span></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>対象</th><th>効果</th></tr></thead>
+            <tbody>
+              <tr><td data-label="対象">Fearエネミーを轢く</td><td data-label="効果">時間＋数秒</td></tr>
+              <tr><td data-label="対象">道中のオブジェクト接触</td><td data-label="効果">時間追加</td></tr>
+              <tr><td data-label="対象">浮遊レンチ</td><td data-label="効果">車両を完全修理</td></tr>
+              <tr><td data-label="対象">炎を纏った浮遊タイヤ</td><td data-label="効果">スピードブーストをストック</td></tr>
+              <tr><td data-label="対象">炎の樽（味方が撃つ）</td><td data-label="効果">時間稼ぎ（チーム時）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin:20px 0 8px;"><span class="term">コツ</span></p>
+        <ul style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
+          <li style="margin-bottom:6px;">ブーストは「直線」「広いカーブ」「次のリングが見えるカーブ出口」だけで使う</li>
+          <li style="margin-bottom:6px;">最後の直線用にブーストを残す</li>
+          <li style="margin-bottom:6px;">最大のタイムロスは低速走行ではなく「見通しの悪いカーブでのブースト誤用」</li>
+        </ul>
+
+        <p style="margin:20px 0 8px;"><span class="term">報酬</span></p>
+        <ul style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
+          <li style="margin-bottom:6px;">武器ケース</li>
+          <li style="margin-bottom:6px;">エキゾチック・アビリティ強化ケース（メジャー／マイナー両方が出る場合、1つの報酬画面で両方受け取れる）</li>
+        </ul>
+      </div>
+    </details>
+    </div>
 
     <h3>その他</h3>
     <div class="table-scroll">
@@ -2010,53 +2057,6 @@ button.opd-card:focus-visible{ outline:2px solid var(--hud); outline-offset:2px;
     </div>
     <div class="note">グリッチ募集で飛び交う英語・中国語の定型文（glitch? ／ 1 ／ where? など）は <a href="#missions" style="color:var(--hud);font-weight:700;">ミッション概要の「チャットでよく飛ぶ言葉」</a> にまとめています。</div>
 
-    <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
-  </section>
-  <section id="burn-run">
-    <h2 class="visually-hidden">バーンラン攻略</h2>
-    <div class="season-list">
-    <details class="season featured">
-      <summary>
-        <span class="season-ttl">バーンラン攻略<span class="season-sub">　出現場所・手順・コツ・報酬</span></span>
-        <span class="season-chevron" aria-hidden="true">▾</span>
-      </summary>
-      <div class="season-body">
-        <p class="lead">バーンランは、爆弾を積んだ車で炎のアーチのコースを制限時間内に走破するミッション。戦闘ではなく<strong>“レース”として走る</strong>のがクリアのコツです。</p>
-        <p><span class="term">出現場所</span>は3か所（<strong>ハイタウン</strong>・<strong>ロータウン</strong>・<strong>旧武器庫</strong>）。ハイタウンの短めのコースが練習向きです。</p>
-        <ol style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
-          <li style="margin-bottom:6px;">ミッション場所にある車両にインタラクトして乗り込む</li>
-          <li style="margin-bottom:6px;">矢印のルート指示に従ってゴールを目指す</li>
-        </ol>
-
-        <p style="margin:20px 0 8px;"><span class="term">時間・耐久の管理（拾う・轢く）</span></p>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>対象</th><th>効果</th></tr></thead>
-            <tbody>
-              <tr><td data-label="対象">Fearエネミーを轢く</td><td data-label="効果">時間＋数秒</td></tr>
-              <tr><td data-label="対象">道中のオブジェクト接触</td><td data-label="効果">時間追加</td></tr>
-              <tr><td data-label="対象">浮遊レンチ</td><td data-label="効果">車両を完全修理</td></tr>
-              <tr><td data-label="対象">炎を纏った浮遊タイヤ</td><td data-label="効果">スピードブーストをストック</td></tr>
-              <tr><td data-label="対象">炎の樽（味方が撃つ）</td><td data-label="効果">時間稼ぎ（チーム時）</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p style="margin:20px 0 8px;"><span class="term">コツ</span></p>
-        <ul style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
-          <li style="margin-bottom:6px;">ブーストは「直線」「広いカーブ」「次のリングが見えるカーブ出口」だけで使う</li>
-          <li style="margin-bottom:6px;">最後の直線用にブーストを残す</li>
-          <li style="margin-bottom:6px;">最大のタイムロスは低速走行ではなく「見通しの悪いカーブでのブースト誤用」</li>
-        </ul>
-
-        <p style="margin:20px 0 8px;"><span class="term">報酬</span></p>
-        <ul style="margin:0 0 16px;padding-left:20px;line-height:1.7;">
-          <li style="margin-bottom:6px;">武器ケース</li>
-          <li style="margin-bottom:6px;">エキゾチック・アビリティ強化ケース（メジャー／マイナー両方が出る場合、1つの報酬画面で両方受け取れる）</li>
-        </ul>
-      </div>
-    </details>
-    </div>
     <a class="back-to-top" href="#top">↑ 先頭へ戻る</a>
   </section>
 
